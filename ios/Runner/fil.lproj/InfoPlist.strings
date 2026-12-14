@@ -1,0 +1,4 @@
+/* Permission prompts. Info.plist keeps the Filipino text as the last fallback. */
+"NSFaceIDUsageDescription" = "Gagamitin ang Face ID upang ma-unlock ang AuDHD at maprotektahan ang datos ng bata.";
+"NSCameraUsageDescription" = "Gagamitin ang camera upang kumuha ng litrato ng bata para sa kanyang profile. Nananatili ito sa device at hindi ipinapadala kahit saan.";
+"NSPhotoLibraryUsageDescription" = "Kailangan ang access sa gallery upang pumili ng litrato ng bata para sa kanyang profile. Nananatili ito sa device at hindi ipinapadala kahit saan.";
