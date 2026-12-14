@@ -38,7 +38,7 @@ Walang espasyo pagkatapos ng comma — sayang ang character. Wala rito ang
 child development,routine,visual schedule,sensory,milestones,behavior,special needs,therapy,parent
 ```
 
-## Description (4000) — 2074
+## Description (4000) — 2456
 
 ```
 AuDHD is a calm, offline companion for parents raising a child with autism or ADHD. It turns the everyday work of parenting into something you can see, keep, and share with your child's doctor.
@@ -66,6 +66,9 @@ One tap builds a PDF covering mood, behavior, sensory profile and routine over t
 FOR THE PARENT TOO
 Short notes to help you understand what your child is doing and why, plus small reminders that you need looking after as well.
 
+IN YOUR OWN LANGUAGE
+Choose your country and AuDHD switches to the language most families there speak at home: English, Filipino, Spanish, Arabic, Chinese, Hindi, Portuguese, French, Indonesian, Russian, Japanese or Dari. You can pick a different one in Settings at any time. The doctor's report comes out in the same language.
+
 PRIVACY
 AuDHD works with no internet connection. Your child's name, photo, and records never leave your phone. You can delete everything at any time.
 
@@ -76,9 +79,12 @@ AuDHD is an observation tool for use at home. It is not a diagnosis and it does 
 ## What's New in This Version (4000)
 
 ```
-First release on iPhone.
+AuDHD now speaks your language.
 
-AuDHD has been available on Android and is now here. Everything works the same: your child's schedule, home activities, milestones, behavior notes, sensory profile, and the PDF report for your doctor. All of it offline.
+- Choose your country and the app switches to the language most families there speak at home. Twelve languages are included: English, Filipino, Spanish, Arabic, Chinese, Hindi, Portuguese, French, Indonesian, Russian, Japanese and Dari.
+- You can pick a different language in Settings at any time.
+- The PDF report for your doctor comes out in your language too, with Arabic and Dari running right to left.
+- Permission prompts now appear in your phone's language.
 ```
 
 ---
@@ -137,6 +143,8 @@ Features are identical in every region. Two bundled read-only reference lists ar
 
 Content is available in English and Filipino, switched from Profile.
 
+(Sept 2026 reply. For 1.1.0 and later, see REGIONAL DIFFERENCES AND LANGUAGES in the App Review Notes.)
+
 6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
 AuDHD is not a regulated medical device. It performs no diagnosis, screening, scoring, measurement, or treatment recommendation, and uses no sensors. No clinical screening instrument is included in this build.
 
@@ -170,8 +178,8 @@ There is no account, no server, and no login, so there is no registration or acc
 EXTERNAL SERVICES
 None. No backend, no analytics, no advertising SDK, and no network client of any kind. The app works with no internet connection. The only outbound links hand a plain URL to the system browser and leave the app: a Facebook group for parents, Google Maps for a listed centre or office, and the App Store listing for the Rate button.
 
-REGIONAL DIFFERENCES
-Features are identical everywhere. Two bundled read-only reference lists are Philippines-specific: DSWD offices, and therapy and assessment centres. These screens open in every region and show the same lists. Nothing is disabled or unlocked by region. Content is available in English and Filipino, switched from Profile.
+REGIONAL DIFFERENCES AND LANGUAGES
+Features are identical everywhere and nothing is unlocked by region. The country is chosen in Settings (gear icon on Home) and is used only to pick the default language and one notice: the "What's New" item about the Philippine DSWD guide appears only when the country is the Philippines. The DSWD guide and the list of therapy centres stay reachable in every region. The app includes 12 languages: English, Filipino, Spanish, Arabic, Chinese, Hindi, Portuguese, French, Indonesian, Russian, Japanese and Dari. If a country's main language is not included, the app uses English. Parents can choose another language in Settings.
 
 MEDICAL CONTENT
 The app does not diagnose, screen, score, measure, or recommend treatment, and uses no sensors. It is not a regulated medical device. It records what the parent observes.

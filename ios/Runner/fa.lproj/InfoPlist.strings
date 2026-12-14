@@ -1,0 +1,4 @@
+/* Permission prompts. Info.plist keeps the Filipino text as the last fallback. */
+"NSFaceIDUsageDescription" = "AuDHD از Face ID برای باز کردن قفل برنامه و محافظت از معلومات طفل شما استفاده می‌کند.";
+"NSCameraUsageDescription" = "AuDHD از کمره برای گرفتن عکس طفل شما برای پروفایل او استفاده می‌کند. عکس روی همین دستگاه می‌ماند و به هیچ جایی فرستاده نمی‌شود.";
+"NSPhotoLibraryUsageDescription" = "AuDHD برای انتخاب عکس طفل شما برای پروفایل او به عکس‌های شما دسترسی لازم دارد. عکس روی همین دستگاه می‌ماند و به هیچ جایی فرستاده نمی‌شود.";

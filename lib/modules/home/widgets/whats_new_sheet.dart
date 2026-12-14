@@ -67,11 +67,9 @@ class WhatsNewSheet extends StatelessWidget {
       tr('Ulat sa iyong wika', 'Reports in your language'),
       tr(
         'Nasa wika mo na rin ang PDF na ulat para sa doktor, pati ang Arabic at '
-            'Dari na mula kanan pakaliwa. Nananatili sa opisyal na salita ang mga '
-            'tanong ng M-CHAT at Vanderbilt.',
+            'Dari na mula kanan pakaliwa.',
         'The PDF report for the doctor now comes out in your language too, with '
-            'Arabic and Dari running right to left. The M-CHAT and Vanderbilt '
-            'questions keep their official wording.',
+            'Arabic and Dari running right to left.',
       ),
     ),
     _NewThing(
