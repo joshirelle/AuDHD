@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:in_app_update/in_app_update.dart';
+import '../i18n/language_controller.dart';
 
 /// Tahimik na pag-update mula sa Play.
 ///
@@ -29,13 +30,16 @@ class UpdateService {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'Handa na ang bagong bersyon ng AuDHD.',
-            style: TextStyle(fontFamily: 'Nunito'),
+          content: Text(
+            tr(
+              'Handa na ang bagong bersyon ng AuDHD.',
+              'A new version of AuDHD is ready.',
+            ),
+            style: const TextStyle(fontFamily: 'Nunito'),
           ),
           duration: const Duration(seconds: 10),
           action: SnackBarAction(
-            label: 'I-restart',
+            label: tr('I-restart', 'Restart'),
             onPressed: InAppUpdate.completeFlexibleUpdate,
           ),
         ),

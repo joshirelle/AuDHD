@@ -1,3 +1,5 @@
+import '../../core/i18n/language_controller.dart';
+
 class ScreeningResult {
   static const String typeMChat = 'MCHAT';
   static const String typeADHD = 'ADHD';
@@ -18,6 +20,19 @@ class ScreeningResult {
     required this.type,
     required this.answers,
   });
+
+  /// Ingles ang naka-imbak ('LOW RISK', 'MEDIUM RISK', 'HIGH RISK') at iyon
+  /// ang binabasa ng kulay at ng PDF. Dito lang ito isinasalin para ipakita.
+  String get riskLabel => riskLabelFor(riskLevel);
+
+  static String riskLabelFor(String stored) {
+    if (stored.contains('HIGH')) return tr('MATAAS NA PANGANIB', 'HIGH RISK');
+    if (stored.contains('MEDIUM')) {
+      return tr('KATAMTAMANG PANGANIB', 'MEDIUM RISK');
+    }
+    if (stored.contains('LOW')) return tr('MABABANG PANGANIB', 'LOW RISK');
+    return stored;
+  }
 
   Map<String, dynamic> toMap() {
     return {

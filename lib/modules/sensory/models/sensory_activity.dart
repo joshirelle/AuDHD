@@ -55,17 +55,17 @@ class SensoryActivity {
       tr(descriptionTagalog, descriptionEnglish ?? descriptionTagalog);
   String get safetyNote =>
       tr(safetyNoteTagalog, safetyNoteEnglish ?? safetyNoteTagalog);
-  List<String> get steps => LanguageController.isEnglish
-      ? (stepByStepEnglish ?? stepByStepTagalog)
-      : stepByStepTagalog;
+  List<String> get steps =>
+      trList(stepByStepTagalog, stepByStepEnglish ?? stepByStepTagalog);
 
-  List<String> get materials => LanguageController.isEnglish
-      ? (materialsNeededEnglish ?? materialsNeeded)
-      : materialsNeeded;
+  List<String> get materials =>
+      trList(materialsNeeded, materialsNeededEnglish ?? materialsNeeded);
 
   /// Halimbawa: '10 minuto'
   String get durationLabel =>
-      tr('$estimatedMinutes minuto', '$estimatedMinutes min');
+      trArgs('{minutes} minuto', '{minutes} min', {
+        'minutes': estimatedMinutes,
+      });
 
   /// Halimbawa: 'Lakas at presyon'
   String get domainLabel => domain.isEmpty

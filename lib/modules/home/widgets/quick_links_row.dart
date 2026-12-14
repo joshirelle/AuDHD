@@ -80,9 +80,10 @@ class _QuickLink extends StatelessWidget {
     return Semantics(
       button: true,
       label: leavesApp
-          ? tr(
-              '$label. Bubukas sa labas ng app.',
-              '$label. Opens outside the app.',
+          ? trArgs(
+              '{label}. Bubukas sa labas ng app.',
+              '{label}. Opens outside the app.',
+              {'label': label},
             )
           : label,
       child: KikoCard(

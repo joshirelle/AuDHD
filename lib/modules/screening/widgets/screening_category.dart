@@ -109,7 +109,16 @@ class ScreeningCategory {
     ),
   };
 
-  static ScreeningCategory forMChat(String key) => _mchat[key] ?? fallback;
+  /// Every category, so tests can check that each label has a translation.
+  @visibleForTesting
+  static List<ScreeningCategory> get all => [
+    fallback,
+    ..._mchat.values,
+    ..._vanderbilt.values,
+    ..._sensory.values,
+  ];
+
+    static ScreeningCategory forMChat(String key) => _mchat[key] ?? fallback;
 
   static ScreeningCategory forVanderbilt(String key) =>
       _vanderbilt[key] ?? fallback;

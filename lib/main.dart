@@ -1,4 +1,9 @@
+import 'package:country_picker/country_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'core/i18n/language_controller.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/child_photo_service.dart';
@@ -16,8 +21,27 @@ Future<void> main() async {
   await HiveService.init();
   await AuthService.init();
   await ChildPhotoService.init();
+  await initializeDateFormatting();
+  _registerFontLicenses();
+  await LanguageController.init();
 
   runApp(const AuDHDApp());
+}
+
+/// The PDF fonts are under the SIL Open Font License, which asks that the
+/// license travel with the font.
+void _registerFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    for (final file in [
+      'OFL-NotoSansArabic-Devanagari.txt',
+      'OFL-NotoSansCJK.txt',
+    ]) {
+      yield LicenseEntryWithLineBreaks(
+        const ['Noto Sans'],
+        await rootBundle.loadString('assets/fonts/pdf/$file'),
+      );
+    }
+  });
 }
 
 class AuDHDApp extends StatefulWidget {
@@ -60,6 +84,12 @@ class _AuDHDAppState extends State<AuDHDApp> {
     return MaterialApp(
       title: 'AuDHD',
       debugShowCheckedModeBanner: false,
+      locale: LanguageController.current.locale,
+      localizationsDelegates: const [
+        ...AppLocalizations.localizationsDelegates,
+        CountryLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.light,
       navigatorKey: RewardWatcher.navigatorKey,
       builder: (context, child) => RewardWatcher(child: child!),

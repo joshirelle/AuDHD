@@ -18,12 +18,19 @@ class AgeFormatter {
     final years = months ~/ 12;
     final remainder = months % 12;
     final parts = <String>[];
-    if (years > 0) parts.add(tr('$years taon', '$years yr'));
-    if (remainder > 0) parts.add(tr('$remainder buwan', '$remainder mo'));
+    if (years > 0) {
+      parts.add(trArgs('{count} taon', '{count} yr', {'count': years}));
+    }
+    if (remainder > 0) {
+      parts.add(trArgs('{count} buwan', '{count} mo', {'count': remainder}));
+    }
     if (parts.isEmpty) {
       return tr('Wala pang isang buwan', 'Less than a month');
     }
-    return '${parts.join(', ')} ${tr('($months buwan)', '($months months)')}';
+    final total = trArgs('({count} buwan)', '({count} months)', {
+      'count': months,
+    });
+    return '${parts.join(', ')} $total';
   }
 
   static String formatAge(DateTime birthDate, DateTime asOf) =>

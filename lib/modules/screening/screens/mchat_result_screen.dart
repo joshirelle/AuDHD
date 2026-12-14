@@ -7,6 +7,7 @@ import '../../../data/models/screening_result.dart';
 import '../../../data/services/hive_service.dart';
 import '../../../widgets/screening_attribution.dart';
 import '../../../widgets/screening_disclaimer.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class MChatResultScreen extends StatefulWidget {
   final List<MChatQuestion> questions;
@@ -52,21 +53,33 @@ class _MChatResultScreenState extends State<MChatResultScreen> {
   Widget build(BuildContext context) {
     final int totalScore = _calculateScore();
 
-    String riskTitle = "LOW RISK";
+    String riskTitle = ScreeningResult.riskLabelFor(MChatScoring.riskLow);
     Color riskColor = AppColors.success;
-    String message =
-        "Mababa ang panganib ng Autism base sa pamantayan ng M-CHAT-R. Ipagpatuloy ang pag-subaybay sa milestones ni Kiko.";
+    String message = tr(
+      'Mababa ang panganib ng Autism base sa pamantayan ng M-CHAT-R. '
+          'Ipagpatuloy ang pag-subaybay sa milestones ng iyong anak.',
+      'Low risk of autism based on the M-CHAT-R criteria. '
+          'Keep tracking your child\'s milestones.',
+    );
 
     if (totalScore >= 3 && totalScore <= 7) {
-      riskTitle = "MEDIUM RISK";
+      riskTitle = ScreeningResult.riskLabelFor(MChatScoring.riskMedium);
       riskColor = AppColors.warning;
-      message =
-          "Katamtaman ang panganib. Inirerekomenda ang pagkonsulta sa isang Developmental Pediatrician.";
+      message = tr(
+        'Katamtaman ang panganib. Inirerekomenda ang pagkonsulta sa isang '
+            'Developmental Pediatrician.',
+        'Medium risk. A consultation with a Developmental Pediatrician is '
+            'recommended.',
+      );
     } else if (totalScore >= 8) {
-      riskTitle = "HIGH RISK";
+      riskTitle = ScreeningResult.riskLabelFor(MChatScoring.riskHigh);
       riskColor = AppColors.danger;
-      message =
-          "Mataas ang panganib. Maiging magpa-appointment agad sa Developmental Pediatrician.";
+      message = tr(
+        'Mataas ang panganib. Maiging magpa-appointment agad sa '
+            'Developmental Pediatrician.',
+        'High risk. It is best to book an appointment with a Developmental '
+            'Pediatrician right away.',
+      );
     }
 
     return Scaffold(
@@ -88,7 +101,7 @@ class _MChatResultScreenState extends State<MChatResultScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'RESULTA NG PAGSUSURI',
+                      tr('RESULTA NG PAGSUSURI', 'SCREENING RESULT'),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
@@ -106,7 +119,11 @@ class _MChatResultScreenState extends State<MChatResultScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Score: $totalScore / 20 Risk Points',
+                      trArgs(
+                        'Puntos: {score} / 20 Risk Points',
+                        'Score: {score} / 20 Risk Points',
+                        {'score': totalScore},
+                      ),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -124,18 +141,21 @@ class _MChatResultScreenState extends State<MChatResultScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.check_circle_rounded,
                           size: 16,
                           color: AppColors.logoGreen,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
-                          'Na-save na sa local storage',
-                          style: TextStyle(
+                          tr(
+                            'Na-save na sa local storage',
+                            'Saved on this phone',
+                          ),
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.logoGreen,
                             fontWeight: FontWeight.bold,
@@ -159,9 +179,9 @@ class _MChatResultScreenState extends State<MChatResultScreen> {
                 ),
                 onPressed: () =>
                     Navigator.popUntil(context, (route) => route.isFirst),
-                child: const Text(
-                  'Bumalik sa Home',
-                  style: TextStyle(
+                child: Text(
+                  tr('Bumalik sa Home', 'Back to Home'),
+                  style: const TextStyle(
                     color: AppColors.surface,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

@@ -3,6 +3,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/screening_result.dart';
 import '../../../data/services/hive_service.dart';
 import 'screening_detail_screen.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class ScreeningHistoryScreen extends StatefulWidget {
   const ScreeningHistoryScreen({super.key});
@@ -37,7 +38,7 @@ class _ScreeningHistoryScreenState extends State<ScreeningHistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tala ng mga Screening'),
+        title: Text(tr('Tala ng mga Screening', 'Screening Records')),
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textDark,
         elevation: 0,
@@ -55,7 +56,10 @@ class _ScreeningHistoryScreenState extends State<ScreeningHistoryScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Wala pang nakatalang screening result.',
+                    tr(
+                      'Wala pang nakatalang screening result.',
+                      'No screening results recorded yet.',
+                    ),
                     style: TextStyle(color: AppColors.textMuted),
                   ),
                 ],
@@ -118,7 +122,7 @@ class _ScreeningHistoryScreenState extends State<ScreeningHistoryScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            item.riskLevel,
+                            item.riskLabel,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: color,
@@ -128,7 +132,11 @@ class _ScreeningHistoryScreenState extends State<ScreeningHistoryScreen> {
                       ],
                     ),
                     subtitle: Text(
-                      'Petsa: $formattedDate • ${item.answers.length} na Tanong',
+                      trArgs(
+                        'Petsa: {date} • {count} na Tanong',
+                        'Date: {date} • {count} Questions',
+                        {'date': formattedDate, 'count': item.answers.length},
+                      ),
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () {

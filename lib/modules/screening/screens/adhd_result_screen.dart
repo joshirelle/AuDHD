@@ -7,6 +7,7 @@ import '../../../data/models/screening_result.dart';
 import '../../../data/services/hive_service.dart';
 import '../../../widgets/screening_attribution.dart';
 import '../../../widgets/screening_disclaimer.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class ADHDResultScreen extends StatefulWidget {
   final List<ADHDQuestion> questions;
@@ -69,11 +70,23 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
     final int hyperactivity = _symptomCount('Hyperactivity');
     final bool highRisk = _isHighRisk(inattention, hyperactivity);
 
-    final String riskTitle = highRisk ? 'HIGH RISK' : 'LOW RISK';
+    final String riskTitle = ScreeningResult.riskLabelFor(
+      highRisk ? 'HIGH RISK' : 'LOW RISK',
+    );
     final Color riskColor = highRisk ? AppColors.danger : AppColors.success;
     final String message = highRisk
-        ? 'Mataas ang posibilidad ng ADHD symptoms. Inirerekomenda ang pagpapasuri sa isang Specialist.'
-        : 'Mababa ang posibilidad ng ADHD base sa pamantayan ng Vanderbilt. Ipagpatuloy ang pag-subaybay kay Kiko.';
+        ? tr(
+            'Mataas ang posibilidad ng ADHD symptoms. Inirerekomenda ang '
+                'pagpapasuri sa isang Specialist.',
+            'High likelihood of ADHD symptoms. An evaluation by a '
+                'Specialist is recommended.',
+          )
+        : tr(
+            'Mababa ang posibilidad ng ADHD base sa pamantayan ng Vanderbilt. '
+                'Ipagpatuloy ang pag-subaybay sa iyong anak.',
+            'Low likelihood of ADHD based on the Vanderbilt criteria. '
+                'Keep tracking your child\'s progress.',
+          );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -94,7 +107,7 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'RESULTA NG PAGSUSURI',
+                      tr('RESULTA NG PAGSUSURI', 'SCREENING RESULT'),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
@@ -112,13 +125,13 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
                     ),
                     const SizedBox(height: 16),
                     _buildBreakdownRow(
-                      'Inattention',
+                      VanderbiltScoring.categoryLabel('Inattention'),
                       inattention,
                       _totalIn('Inattention'),
                     ),
                     const SizedBox(height: 8),
                     _buildBreakdownRow(
-                      'Hyperactivity',
+                      VanderbiltScoring.categoryLabel('Hyperactivity'),
                       hyperactivity,
                       _totalIn('Hyperactivity'),
                     ),
@@ -133,18 +146,21 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.check_circle_rounded,
                           size: 16,
                           color: AppColors.logoGreen,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
-                          'Na-save na sa local storage',
-                          style: TextStyle(
+                          tr(
+                            'Na-save na sa local storage',
+                            'Saved on this phone',
+                          ),
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.logoGreen,
                             fontWeight: FontWeight.bold,
@@ -168,9 +184,9 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
                 ),
                 onPressed: () =>
                     Navigator.popUntil(context, (route) => route.isFirst),
-                child: const Text(
-                  'Bumalik sa Home',
-                  style: TextStyle(
+                child: Text(
+                  tr('Bumalik sa Home', 'Back to Home'),
+                  style: const TextStyle(
                     color: AppColors.surface,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -196,7 +212,11 @@ class _ADHDResultScreenState extends State<ADHDResultScreen> {
           style: const TextStyle(fontSize: 14, color: AppColors.textDark),
         ),
         Text(
-          '$count / $total na sintomas',
+          trArgs(
+            '{count} / {total} na sintomas',
+            '{count} / {total} symptoms',
+            {'count': count, 'total': total},
+          ),
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,

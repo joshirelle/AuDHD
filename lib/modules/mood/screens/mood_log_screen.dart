@@ -49,7 +49,9 @@ class _MoodLogScreenState extends State<MoodLogScreen> {
     unawaited(HapticFeedback.lightImpact());
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(tr('Naitala: ${mood.label}', 'Logged: ${mood.label}')),
+        content: Text(
+          trArgs('Naitala: {mood}', 'Logged: {mood}', {'mood': mood.label}),
+        ),
         backgroundColor: AppColors.logoGreen,
       ),
     );
@@ -74,9 +76,10 @@ class _MoodLogScreenState extends State<MoodLogScreen> {
         children: [
           Text(
             hasName
-                ? tr(
-                    'Kumusta ang pakiramdam ni $child ngayon?',
-                    'How is $child feeling today?',
+                ? trArgs(
+                    'Kumusta ang pakiramdam ni {name} ngayon?',
+                    'How is {name} feeling today?',
+                    {'name': child},
                   )
                 : tr(
                     'Kumusta ang pakiramdam ng iyong anak ngayon?',

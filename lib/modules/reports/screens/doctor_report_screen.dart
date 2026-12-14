@@ -33,9 +33,10 @@ class _DoctorReportScreenState extends State<DoctorReportScreen> {
       final bytes = await _buildPdf(child);
       await Printing.sharePdf(
         bytes: bytes,
-        filename: tr(
-          'progress-report-$_rangeDays-araw.pdf',
-          'progress-report-$_rangeDays-days.pdf',
+        filename: trArgs(
+          'progress-report-{days}-araw.pdf',
+          'progress-report-{days}-days.pdf',
+          {'days': _rangeDays},
         ),
       );
     } catch (error) {

@@ -22,6 +22,13 @@ class _Suggestion {
 class AddRewardDialog extends StatefulWidget {
   const AddRewardDialog({super.key});
 
+  /// Every suggestion's label, so tests can check each has a translation.
+  @visibleForTesting
+  static List<String> get suggestionLabels => [
+    for (final suggestion in _AddRewardDialogState._suggestions)
+      suggestion.label,
+  ];
+
   static Future<({String label, int stars, String? iconKey})?> show(
     BuildContext context,
   ) {
@@ -501,13 +508,15 @@ class _AddRewardDialogState extends State<AddRewardDialog> {
             Expanded(
               child: Text(
                 hasName
-                    ? tr(
-                        'May $total bituin na si $name ngayon.',
-                        '$name has $total stars right now.',
+                    ? trArgs(
+                        'May {count} bituin na si {name} ngayon.',
+                        '{name} has {count} stars right now.',
+                        {'count': total, 'name': name},
                       )
-                    : tr(
-                        'May $total bituin na ngayon.',
-                        'There are $total stars right now.',
+                    : trArgs(
+                        'May {count} bituin na ngayon.',
+                        'There are {count} stars right now.',
+                        {'count': total},
                       ),
                 style: const TextStyle(
                   fontSize: 12,
@@ -526,9 +535,10 @@ class _AddRewardDialogState extends State<AddRewardDialog> {
                   'Kaya na niya ito ngayon din.',
                   'They can have this right now.',
                 )
-              : tr(
-                  '${_stars - total} bituin pa ang kailangan.',
-                  '${_stars - total} more stars to go.',
+              : trArgs(
+                  '{count} bituin pa ang kailangan.',
+                  '{count} more stars to go.',
+                  {'count': _stars - total},
                 ),
         ),
       ],

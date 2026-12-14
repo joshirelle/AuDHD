@@ -254,10 +254,9 @@ class _OfficeDirectoryWidgetState extends State<OfficeDirectoryWidget> {
           if (office.verifiedOn != null) ...[
             const SizedBox(height: 8),
             Text(
-              tr(
-                'Huling nakumpirma: ${DateFormatter.monthYear(office.verifiedOn!)}',
-                'Last confirmed: ${DateFormatter.monthYear(office.verifiedOn!)}',
-              ),
+              trArgs('Huling nakumpirma: {date}', 'Last confirmed: {date}', {
+                'date': DateFormatter.monthYear(office.verifiedOn!),
+              }),
               style: const TextStyle(
                 fontSize: 10,
                 fontStyle: FontStyle.italic,

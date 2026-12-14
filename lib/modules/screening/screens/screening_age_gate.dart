@@ -4,6 +4,7 @@ import '../../../core/utils/date_formatter.dart';
 import '../../../data/models/child_profile.dart';
 import '../../../data/services/hive_service.dart';
 import '../../profile/child_editor_dialog.dart';
+import '../../../core/i18n/language_controller.dart';
 
 /// Babala bago ang screening kapag wala sa saklaw ng edad ang bata.
 ///
@@ -58,7 +59,7 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tsek ng Edad'),
+        title: Text(tr('Tsek ng Edad', 'Age Check')),
         foregroundColor: AppColors.textDark,
         elevation: 0,
       ),
@@ -72,7 +73,10 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Text(
-          'Walang piniling bata. Bumalik at pumili muna sa Profile.',
+          tr(
+            'Walang piniling bata. Bumalik at pumili muna sa Profile.',
+            'No child selected. Go back and choose one in Profile first.',
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.textMuted, fontFamily: 'Nunito'),
         ),
@@ -92,7 +96,11 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Angkop ba ang edad ni ${child.displayName}?',
+            trArgs(
+              'Angkop ba ang edad ni {name}?',
+              'Is {name} the right age for this?',
+              {'name': child.displayName},
+            ),
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -138,7 +146,7 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Petsa ng Kapanganakan',
+                  tr('Petsa ng Kapanganakan', 'Date of Birth'),
                   style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textMuted,
@@ -160,9 +168,9 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
           ),
           TextButton(
             onPressed: () => _editProfile(child),
-            child: const Text(
-              'Baguhin',
-              style: TextStyle(
+            child: Text(
+              tr('Baguhin', 'Edit'),
+              style: const TextStyle(
                 color: AppColors.logoGreen,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Nunito',
@@ -203,7 +211,9 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Edad: $months na buwan',
+                  trArgs('Edad: {months} na buwan', 'Age: {months} months', {
+                    'months': months,
+                  }),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -214,7 +224,14 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
                 const SizedBox(height: 4),
                 Text(
                   isValid
-                      ? 'Angkop ang edad ni ${child.displayName} para sa ${widget.instrumentName}.'
+                      ? trArgs(
+                          'Angkop ang edad ni {name} para sa {instrument}.',
+                          '{name} is the right age for the {instrument}.',
+                          {
+                            'name': child.displayName,
+                            'instrument': widget.instrumentName,
+                          },
+                        )
                       : isBelow
                       ? widget.belowRangeAdvice
                       : widget.aboveRangeAdvice,
@@ -247,7 +264,9 @@ class _ScreeningAgeGateState extends State<ScreeningAgeGate> {
         MaterialPageRoute(builder: widget.screeningBuilder),
       ),
       child: Text(
-        isValid ? 'Ipagpatuloy ang Screening' : 'Ipagpatuloy pa rin',
+        isValid
+            ? tr('Ipagpatuloy ang Screening', 'Continue to Screening')
+            : tr('Ipagpatuloy pa rin', 'Continue anyway'),
         style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,

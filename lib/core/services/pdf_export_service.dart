@@ -8,6 +8,7 @@ import '../../data/models/behavior_log.dart';
 import '../../data/models/screening_answer_row.dart';
 import '../../data/models/screening_result.dart';
 import '../../data/models/sensory_profile_result.dart';
+import 'pdf_fonts.dart';
 import 'pdf_report_theme.dart';
 
 class PdfExportService {
@@ -20,11 +21,13 @@ class PdfExportService {
     String? childName,
     DateTime? birthDate,
   }) async {
-    final pdf = pw.Document();
+    final pdf = pw.Document(theme: await PdfFonts.theme());
     final formattedDate =
         '${result.date.day}/${result.date.month}/${result.date.year}';
     final isAdhd = result.type == ScreeningResult.typeADHD;
-    final screeningLabel = isAdhd ? 'Vanderbilt ADHD' : 'M-CHAT-R Autism';
+    final screeningLabel = isAdhd
+        ? 'Vanderbilt ADHD'
+        : tr('M-CHAT-R Autismo', 'M-CHAT-R Autism');
 
     final nameText = (childName != null && childName.trim().isNotEmpty)
         ? childName.trim()
@@ -41,6 +44,7 @@ class PdfExportService {
 
     pdf.addPage(
       pw.MultiPage(
+        textDirection: PdfFonts.direction,
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (pw.Context context) {
@@ -80,9 +84,10 @@ class PdfExportService {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        tr(
-                          'Uri ng Screening: $screeningLabel',
-                          'Screening type: $screeningLabel',
+                        trArgs(
+                          'Uri ng Screening: {label}',
+                          'Screening type: {label}',
+                          {'label': screeningLabel},
                         ),
                         style: pw.TextStyle(
                           fontSize: 12,
@@ -91,9 +96,10 @@ class PdfExportService {
                       ),
                       pw.SizedBox(height: 4),
                       pw.Text(
-                        tr(
-                          'Kategorya: ${result.riskLevel}',
-                          'Category: ${result.riskLevel}',
+                        trArgs(
+                          'Kategorya: {category}',
+                          'Category: {category}',
+                          {'category': result.riskLabel},
                         ),
                         style: pw.TextStyle(
                           fontSize: 14,
@@ -106,7 +112,9 @@ class PdfExportService {
                     ],
                   ),
                   pw.Text(
-                    tr('Puntos: ${result.score}', 'Score: ${result.score}'),
+                    trArgs('Puntos: {score}', 'Score: {score}', {
+                      'score': result.score,
+                    }),
                     style: pw.TextStyle(
                       fontSize: 18,
                       fontWeight: pw.FontWeight.bold,
@@ -129,7 +137,7 @@ class PdfExportService {
               isAdhd
                   ? tr(
                       'Ang markang (!) ay binibilang na sintomas ("Madalas" o "Palagi").',
-                      'The (!) mark is counted as a symptom ("Often" or "Always").',
+                      'The (!) mark is counted as a symptom ("Often" or "Very Often").',
                     )
                   : tr(
                       'Ang markang (!) ay nagdagdag ng risk point sa kabuuang score.',
@@ -185,7 +193,7 @@ class PdfExportService {
     String? childName,
     DateTime? birthDate,
   }) async {
-    final pdf = pw.Document();
+    final pdf = pw.Document(theme: await PdfFonts.theme());
     final now = DateTime.now();
 
     final nameText = _nameOr(childName);
@@ -208,6 +216,7 @@ class PdfExportService {
 
     pdf.addPage(
       pw.MultiPage(
+        textDirection: PdfFonts.direction,
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (pw.Context context) {
@@ -242,9 +251,10 @@ class PdfExportService {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    tr(
-                      'Kabuuang naitalang insidente: ${logs.length}',
-                      'Total recorded incidents: ${logs.length}',
+                    trArgs(
+                      'Kabuuang naitalang insidente: {count}',
+                      'Total recorded incidents: {count}',
+                      {'count': logs.length},
                     ),
                     style: pw.TextStyle(
                       fontSize: 13,
@@ -281,7 +291,9 @@ class PdfExportService {
                         .map(
                           (e) => _profileRow(
                             BehaviorConstants.localize(e.key),
-                            tr('${e.value} ulit', '${e.value} times'),
+                            trArgs('{count} ulit', '{count} times', {
+                              'count': e.value,
+                            }),
                           ),
                         ),
                 ],
@@ -311,7 +323,7 @@ class PdfExportService {
                 tr('Petsa / Oras', 'Date / Time'),
                 'A - B - C',
                 tr('Tindi', 'Level'),
-                'Min',
+                tr('Min', 'Min'),
               ],
               cellAlignments: {
                 0: pw.Alignment.topLeft,
@@ -334,7 +346,9 @@ class PdfExportService {
                   final tags = log.sensoryTriggers
                       .map(BehaviorConstants.localize)
                       .join(', ');
-                  abc.write('\nTags: $tags');
+                  abc.write(
+                    '\n${trArgs('Mga Tag: {tags}', 'Tags: {tags}', {'tags': tags})}',
+                  );
                 }
                 return [
                   '${_formatDate(log.timestamp)}\n${_formatTime(log.timestamp)}',
@@ -357,7 +371,7 @@ class PdfExportService {
     String? childName,
     DateTime? birthDate,
   }) async {
-    final pdf = pw.Document();
+    final pdf = pw.Document(theme: await PdfFonts.theme());
 
     final nameText = _nameOr(childName);
     final birthDateText = birthDate == null ? _unknown : _formatDate(birthDate);
@@ -367,6 +381,7 @@ class PdfExportService {
 
     pdf.addPage(
       pw.MultiPage(
+        textDirection: PdfFonts.direction,
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (pw.Context context) {
@@ -466,7 +481,7 @@ class PdfExportService {
             pw.Text(
               tr(
                 '0 = Hindi Kailanman, 1 = Minsan, 2 = Madalas, 3 = Palagi.',
-                '0 = Never, 1 = Sometimes, 2 = Often, 3 = Always.',
+                '0 = Never, 1 = Occasionally, 2 = Often, 3 = Very Often.',
               ),
               style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
             ),

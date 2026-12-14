@@ -1,50 +1,77 @@
 import 'package:flutter/material.dart';
-import '../../../core/i18n/language_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/services/hive_service.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../widgets/app_branding_header.dart';
 import '../../../widgets/community_link.dart';
-import '../../../widgets/language_chips.dart';
 import '../../../widgets/medical_disclaimer_sheet.dart';
 import '../../home/widgets/thank_you_sheet.dart';
 import '../../home/widgets/whats_new_sheet.dart';
+
+enum OnboardingCopy {
+  support,
+  routine,
+  sensory,
+  milestones,
+  reports;
+
+  String title(AppLocalizations l10n) => switch (this) {
+    support => l10n.onboardingSupportTitle,
+    routine => l10n.onboardingRoutineTitle,
+    sensory => l10n.onboardingSensoryTitle,
+    milestones => l10n.onboardingMilestonesTitle,
+    reports => l10n.onboardingReportsTitle,
+  };
+
+  String body(AppLocalizations l10n) => switch (this) {
+    support => l10n.onboardingSupportBody,
+    routine => l10n.onboardingRoutineBody,
+    sensory => l10n.onboardingSensoryBody,
+    milestones => l10n.onboardingMilestonesBody,
+    reports => l10n.onboardingReportsBody,
+  };
+
+  List<String> highlights(AppLocalizations l10n) => switch (this) {
+    support => [
+      l10n.onboardingSupportOffline,
+      l10n.onboardingSupportExplains,
+      l10n.onboardingSupportObserve,
+    ],
+    routine => [
+      l10n.onboardingRoutineVisualSchedule,
+      l10n.onboardingRoutineCustom,
+      l10n.onboardingRoutineFeelings,
+    ],
+    sensory => [
+      l10n.onboardingSensoryProfile,
+      l10n.onboardingSensoryActivities,
+      l10n.onboardingSensoryIncidents,
+    ],
+    milestones => [
+      l10n.onboardingMilestonesAreas,
+      l10n.onboardingMilestonesStars,
+      l10n.onboardingMilestonesRewards,
+    ],
+    reports => [
+      l10n.onboardingReportsComplete,
+      l10n.onboardingReportsOffline,
+      l10n.onboardingReportsProtection,
+    ],
+  };
+}
 
 class OnboardingSlide {
   final IconData icon;
   final Color background;
   final Color iconColor;
-  final String _titleFil;
-  final String _titleEng;
-  final String _bodyFil;
-  final String _bodyEng;
-
-  /// Kongkretong magagawa — dito nakikita agad ng magulang ang laman ng app.
-  final List<String> _highlightsFil;
-  final List<String> _highlightsEng;
+  final OnboardingCopy copy;
 
   const OnboardingSlide({
     required this.icon,
     required this.background,
     required this.iconColor,
-    required String titleFil,
-    required String titleEng,
-    required String bodyFil,
-    required String bodyEng,
-    required List<String> highlightsFil,
-    required List<String> highlightsEng,
-  }) : _titleFil = titleFil,
-       _titleEng = titleEng,
-       _bodyFil = bodyFil,
-       _bodyEng = bodyEng,
-       _highlightsFil = highlightsFil,
-       _highlightsEng = highlightsEng;
-
-  String get title => tr(_titleFil, _titleEng);
-
-  String get body => tr(_bodyFil, _bodyEng);
-
-  List<String> get highlights =>
-      LanguageController.isEnglish ? _highlightsEng : _highlightsFil;
+    required this.copy,
+  });
 }
 
 class OnboardingScreen extends StatefulWidget {
@@ -62,115 +89,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.volunteer_activism_rounded,
       background: AppColors.mintGreen,
       iconColor: AppColors.logoGreen,
-      titleFil: 'Gabay sa\nBahay',
-      titleEng: 'Support at\nHome',
-      bodyFil:
-          'Para sa magulang na gustong gabayan ang anak araw-araw, kahit malayo '
-          'o mahal ang therapy center.',
-      bodyEng:
-          'For parents who want to guide their child every day, even when a '
-          'therapy center is far away or costly.',
-      highlightsFil: [
-        'Buo ang gamit kahit walang internet',
-        'May paliwanag sa bawat bahagi kung ano ang gagawin',
-        'Tulong sa pag-obserba, hindi paraan ng pag-diagnose',
-      ],
-      highlightsEng: [
-        'Everything works without internet',
-        'Every section explains what to do',
-        'A way to observe, not a way to diagnose',
-      ],
+      copy: OnboardingCopy.support,
     ),
     OnboardingSlide(
       icon: Icons.checklist_rounded,
       background: AppColors.butterYellow,
       iconColor: AppColors.butterInk,
-      titleFil: 'Iskedyul at\nDamdamin',
-      titleEng: 'Schedule and\nFeelings',
-      bodyFil:
-          'Ipaalam sa bata kung ano ang susunod, at itala kung ano ang '
-          'nararamdaman niya ngayong araw.',
-      bodyEng:
-          'Show your child what comes next, and record how they feel today.',
-      highlightsFil: [
-        'Visual schedule ng pang-araw-araw na gawain',
-        'Magdagdag ka ng sarili mong routine',
-        '16 na damdamin, isang tapik lang',
-      ],
-      highlightsEng: [
-        'A visual schedule for daily routines',
-        'Add your own routines',
-        '16 feelings, one tap away',
-      ],
+      copy: OnboardingCopy.routine,
     ),
     OnboardingSlide(
       icon: Icons.psychology_rounded,
       background: AppColors.skyBlue,
       iconColor: AppColors.skyInk,
-      titleFil: 'Sensory at\nUgali',
-      titleEng: 'Sensory and\nBehavior',
-      bodyFil:
-          'Alamin kung ano ang nag-uudyok ng meltdown, at kung anong laro ang '
-          'nakakatulong sa bata.',
-      bodyEng:
-          'Find out what sets off a meltdown, and which activities help your '
-          'child.',
-      highlightsFil: [
-        'Sensory profile sa 5 uri ng pandama',
-        'Mga larong pambahay na may timer',
-        'Tala ng insidente gamit ang ABC model',
-      ],
-      highlightsEng: [
-        'A sensory profile across 5 senses',
-        'Home activities with a timer',
-        'Incident notes using the ABC model',
-      ],
+      copy: OnboardingCopy.sensory,
     ),
     OnboardingSlide(
       icon: Icons.emoji_events_rounded,
       background: AppColors.coralPeach,
       iconColor: AppColors.coralInk,
-      titleFil: 'Milestones\nat Bituin',
-      titleEng: 'Milestones\nand Stars',
-      bodyFil:
-          'Subaybayan ang paglaki, at gawing pabuya sa totoong buhay ang bawat '
-          'tagumpay.',
-      bodyEng:
-          'Track how your child grows, and turn each win into a real-life '
-          'reward.',
-      highlightsFil: [
-        'Milestones sa 4 na bahagi ng paglaki',
-        'Bituin kada natapos na gawain',
-        'Ikaw ang magtatakda ng mga pabuya',
-      ],
-      highlightsEng: [
-        'Milestones across 4 areas of development',
-        'A star for every finished task',
-        'You decide the rewards',
-      ],
+      copy: OnboardingCopy.milestones,
     ),
     OnboardingSlide(
       icon: Icons.verified_user_rounded,
       background: AppColors.lavender,
       iconColor: AppColors.autismPurple,
-      titleFil: 'Ulat at\nPrivacy',
-      titleEng: 'Reports and\nPrivacy',
-      bodyFil:
-          'Isang PDF na dala mo sa konsulta — at datos na hindi umaalis sa '
-          'telepono mo.',
-      bodyEng:
-          'One PDF to bring to the consultation — and data that never leaves '
-          'your phone.',
-      highlightsFil: [
-        'Kumpletong ulat para sa Developmental Pediatrician',
-        'Walang account at walang internet na kailangan',
-        'Protektado ng PIN o fingerprint',
-      ],
-      highlightsEng: [
-        'A complete report for the Developmental Pediatrician',
-        'No account and no internet needed',
-        'Protected by PIN or fingerprint',
-      ],
+      copy: OnboardingCopy.reports,
     ),
   ];
 
@@ -222,6 +165,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final isLast = _isDisclaimerPage;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -237,23 +181,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  // Hindi kumukupas sa dulo tulad ng "Laktawan": ang huling
-                  // pahina ay ang paalalang pangkalusugan, at iyon ang
-                  // pinakadapat mabasa sa sariling wika.
-                  const LanguageChips(),
-                  // Nananatili ang puwang para hindi tumalon ang layout sa
-                  // dulo.
                   AnimatedOpacity(
                     duration: const Duration(milliseconds: 200),
                     opacity: isLast ? 0 : 1,
                     child: TextButton(
                       onPressed: isLast ? null : _skipToDisclaimer,
                       child: Text(
-                        tr('Laktawan', 'Skip'),
+                        l10n.skip,
                         style: const TextStyle(
                           color: AppColors.textMuted,
                           fontWeight: FontWeight.bold,
@@ -274,6 +212,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ? _buildDisclaimerPage()
                     : _buildSlide(
                         _slides[index],
+                        l10n: l10n,
                         // Huling slide ng tampok, hindi ang huling pahina —
                         // dito pa rin dapat lumabas ang imbitasyon sa grupo.
                         isLast: index == _slides.length - 1,
@@ -299,8 +238,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   child: Text(
                     isLast
-                        ? MedicalDisclaimerSheet.acknowledgeLabel
-                        : tr('Susunod', 'Next'),
+                        ? MedicalDisclaimerSheet.acknowledgeLabel(context)
+                        : l10n.next,
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -317,7 +256,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildSlide(OnboardingSlide slide, {required bool isLast}) {
+  Widget _buildSlide(
+    OnboardingSlide slide, {
+    required AppLocalizations l10n,
+    required bool isLast,
+  }) {
     // Mas mahaba na ang laman kaysa dati, kaya kailangang kayang mag-scroll
     // sa maiikling screen.
     return SingleChildScrollView(
@@ -338,7 +281,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 28),
           Text(
-            slide.title,
+            slide.copy.title(l10n),
             style: const TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.bold,
@@ -349,7 +292,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            slide.body,
+            slide.copy.body(l10n),
             style: const TextStyle(
               fontSize: 14,
               color: AppColors.textMuted,
@@ -358,7 +301,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          for (final highlight in slide.highlights) ...[
+          for (final highlight in slide.copy.highlights(l10n)) ...[
             _buildHighlight(slide, highlight),
             const SizedBox(height: 10),
           ],
@@ -371,6 +314,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildCommunityInvite() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -390,12 +334,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  tr(
-                    'Hindi ka nag-iisa — may grupo ng mga magulang na dumaraan '
-                        'din dito.',
-                    'You are not alone — there is a group of parents going '
-                        'through this too.',
-                  ),
+                  l10n.onboardingCommunityMessage,
                   style: const TextStyle(
                     fontSize: 12.5,
                     height: 1.4,
@@ -417,7 +356,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               icon: const Icon(Icons.open_in_new_rounded, size: 15),
               label: Text(
-                tr('Tingnan ang grupo', 'Visit the group'),
+                l10n.visitGroup,
                 style: const TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.bold,

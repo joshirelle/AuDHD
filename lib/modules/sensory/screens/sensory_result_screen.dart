@@ -79,9 +79,10 @@ class SensoryResultScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(AppRadius.button),
                       ),
                       child: Text(
-                        tr(
-                          'Mood noong araw na iyon: $moodOnDay',
-                          'Mood on that day: $moodOnDay',
+                        trArgs(
+                          'Mood noong araw na iyon: {mood}',
+                          'Mood on that day: {mood}',
+                          {'mood': moodOnDay},
                         ),
                         style: const TextStyle(
                           fontSize: 12,

@@ -182,10 +182,13 @@ class StarRewardDialog extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           name == null
-              ? tr('May $total na bituin na!', '$total stars so far!')
-              : tr(
-                  'May $total na bituin na si $name!',
-                  '$name has $total stars now!',
+              ? trArgs('May {count} na bituin na!', '{count} stars so far!', {
+                  'count': total,
+                })
+              : trArgs(
+                  'May {count} na bituin na si {name}!',
+                  '{name} has {count} stars now!',
+                  {'count': total, 'name': name},
                 ),
           textAlign: TextAlign.center,
           style: const TextStyle(
@@ -253,7 +256,9 @@ class StarRewardDialog extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       isUnlocked
-                          ? tr('$stars · Kaya na!', '$stars · Ready!')
+                          ? trArgs('{count} · Kaya na!', '{count} · Ready!', {
+                              'count': stars,
+                            })
                           : '$stars',
                       style: TextStyle(
                         fontSize: 11.5,

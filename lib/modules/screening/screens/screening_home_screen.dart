@@ -8,6 +8,7 @@ import 'screening_age_gate.dart';
 import 'screening_history_screen.dart';
 import 'adhd_screening_screen.dart';
 import 'mchat_screening_screen.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class ScreeningHomeScreen extends StatelessWidget {
   const ScreeningHomeScreen({super.key});
@@ -24,7 +25,7 @@ class ScreeningHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mga Pagsusuri'),
+        title: Text(tr('Mga Pagsusuri', 'Screenings')),
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textDark,
         elevation: 0,
@@ -40,8 +41,14 @@ class ScreeningHomeScreen extends StatelessWidget {
           // 1. M-CHAT-R Screening Card (dadaan muna sa Age Check)
           _buildOptionCard(
             context,
-            title: 'M-CHAT-R Autism Screening',
-            subtitle: 'Para sa mga batang 16–30 buwang gulang',
+            title: tr(
+              'M-CHAT-R na Screening para sa Autism',
+              'M-CHAT-R Autism Screening',
+            ),
+            subtitle: tr(
+              'Para sa mga batang 16–30 buwang gulang',
+              'For children 16–30 months old',
+            ),
             icon: Icons.child_care_rounded,
             color: AppColors.logoGreen,
             onTap: () async {
@@ -52,18 +59,28 @@ class ScreeningHomeScreen extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (context) => ScreeningAgeGate(
                     instrumentName: 'M-CHAT-R',
-                    rangeDescription:
-                        'Ang M-CHAT-R/F ay idinisenyo para sa mga batang 16 '
-                        'hanggang 30 buwang gulang (1.3 hanggang 2.5 taon).',
+                    rangeDescription: tr(
+                      'Ang M-CHAT-R/F ay idinisenyo para sa mga batang 16 '
+                          'hanggang 30 buwang gulang (1.3 hanggang 2.5 taon).',
+                      'The M-CHAT-R/F is designed for children 16 to 30 '
+                          'months old (1.3 to 2.5 years).',
+                    ),
                     minMonths: 16,
                     maxMonths: 30,
-                    belowRangeAdvice:
-                        'Masyado pang bata para sa M-CHAT. Inirerekomendang '
-                        'sumubok ulit kapag 16 buwan na.',
-                    aboveRangeAdvice:
-                        'Lagpas na sa 30 buwan. Maaari pa rin itong gamitin, '
-                        'pero mas mabuti ang direktang konsulta sa '
-                        'Developmental Pediatrician.',
+                    belowRangeAdvice: tr(
+                      'Masyado pang bata para sa M-CHAT. Inirerekomendang '
+                          'sumubok ulit kapag 16 buwan na.',
+                      'Too young for the M-CHAT. We recommend trying again '
+                          'at 16 months.',
+                    ),
+                    aboveRangeAdvice: tr(
+                      'Lagpas na sa 30 buwan. Maaari pa rin itong gamitin, '
+                          'pero mas mabuti ang direktang konsulta sa '
+                          'Developmental Pediatrician.',
+                      'Older than 30 months. It can still be used, but a '
+                          'direct consultation with a Developmental '
+                          'Pediatrician is better.',
+                    ),
                     screeningBuilder: (context) => const MChatScreeningScreen(),
                   ),
                 ),
@@ -75,8 +92,14 @@ class ScreeningHomeScreen extends StatelessWidget {
           // 2. Vanderbilt ADHD Screening Card
           _buildOptionCard(
             context,
-            title: 'Vanderbilt ADHD Screening',
-            subtitle: 'Para sa mga batang 4 na taon pataas',
+            title: tr(
+              'Vanderbilt na Screening para sa ADHD',
+              'Vanderbilt ADHD Screening',
+            ),
+            subtitle: tr(
+              'Para sa mga batang 4 na taon pataas',
+              'For children 4 years and older',
+            ),
             icon: Icons.psychology_rounded,
             color: AppColors.vanderbiltBlue,
             onTap: () async {
@@ -87,15 +110,22 @@ class ScreeningHomeScreen extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (context) => ScreeningAgeGate(
                     instrumentName: 'Vanderbilt',
-                    rangeDescription:
-                        'Ang NICHQ Vanderbilt ay idinisenyo para sa mga '
-                        'batang 4 na taon pataas (48 buwan pataas).',
+                    rangeDescription: tr(
+                      'Ang NICHQ Vanderbilt ay idinisenyo para sa mga '
+                          'batang 4 na taon pataas (48 buwan pataas).',
+                      'The NICHQ Vanderbilt is designed for children 4 '
+                          'years and older (48 months and up).',
+                    ),
                     minMonths: 48,
                     maxMonths: null,
-                    belowRangeAdvice:
-                        'Masyado pang bata para sa Vanderbilt. Mahirap '
-                        'tiyakin ang mga sintomas ng ADHD bago mag-4 na '
-                        'taon, kaya maaaring hindi maaasahan ang resulta.',
+                    belowRangeAdvice: tr(
+                      'Masyado pang bata para sa Vanderbilt. Mahirap '
+                          'tiyakin ang mga sintomas ng ADHD bago mag-4 na '
+                          'taon, kaya maaaring hindi maaasahan ang resulta.',
+                      'Too young for the Vanderbilt. ADHD symptoms are hard '
+                          'to confirm before age 4, so the result may not be '
+                          'reliable.',
+                    ),
                     aboveRangeAdvice: '',
                     screeningBuilder: (context) => const ADHDScreeningScreen(),
                   ),
@@ -108,8 +138,11 @@ class ScreeningHomeScreen extends StatelessWidget {
           // 3. Screening History Card
           _buildOptionCard(
             context,
-            title: 'Tala ng mga Nakaraang Test',
-            subtitle: 'Tingnan ang nakalipas na M-CHAT scores sa Hive',
+            title: tr('Tala ng mga Nakaraang Test', 'Past Test Records'),
+            subtitle: tr(
+              'Tingnan ang nakalipas na M-CHAT scores sa Hive',
+              'See past M-CHAT scores saved in the app',
+            ),
             icon: Icons.history_rounded,
             color: AppColors.historyPurple,
             onTap: () {

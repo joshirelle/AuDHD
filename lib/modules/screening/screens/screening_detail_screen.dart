@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/screening_answer_row.dart';
 import '../../../data/models/screening_result.dart';
 import '../../../data/services/hive_service.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class ScreeningDetailScreen extends StatefulWidget {
   final ScreeningResult result;
@@ -54,7 +55,7 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Detalyadong Resulta'),
+        title: Text(tr('Detalyadong Resulta', 'Detailed Result')),
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textDark,
         elevation: 0,
@@ -64,7 +65,7 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
               Icons.picture_as_pdf_rounded,
               color: AppColors.logoGreen,
             ),
-            tooltip: 'Export as PDF',
+            tooltip: tr('I-export bilang PDF', 'Export as PDF'),
             onPressed: () async {
               final child = HiveService.getChildProfile();
               final pdfData = await PdfExportService.generateScreeningReport(
@@ -74,7 +75,7 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
                 birthDate: child?.birthDate,
               );
               // Malayang teksto ang pangalan, kaya sinasala ang mga bawal sa filename.
-              final safeName = (child?.name ?? 'Bata').replaceAll(
+              final safeName = (child?.name ?? tr('Bata', 'Child')).replaceAll(
                 RegExp(r'[^A-Za-z0-9]+'),
                 '_',
               );
@@ -107,7 +108,9 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
               child: Column(
                 children: [
                   Text(
-                    _isADHD ? 'VANDERBILT ADHD' : 'M-CHAT-R AUTISM',
+                    _isADHD
+                        ? 'VANDERBILT ADHD'
+                        : tr('M-CHAT-R AUTISMO', 'M-CHAT-R AUTISM'),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -117,7 +120,9 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'KABUUANG SCORE: ${result.score}',
+                    trArgs('KABUUANG SCORE: {score}', 'TOTAL SCORE: {score}', {
+                      'score': result.score,
+                    }),
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -126,7 +131,7 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    result.riskLevel,
+                    result.riskLabel,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -135,7 +140,11 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Petsa ng Screening: $formattedDate',
+                    trArgs(
+                      'Petsa ng Screening: {date}',
+                      'Screening Date: {date}',
+                      {'date': formattedDate},
+                    ),
                     style: TextStyle(fontSize: 13, color: AppColors.textMuted),
                   ),
                 ],
@@ -143,9 +152,9 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
             ),
             const SizedBox(height: 24),
 
-            const Text(
-              'Mga Tala ng Sagot',
-              style: TextStyle(
+            Text(
+              tr('Mga Tala ng Sagot', 'Answer Records'),
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
@@ -154,8 +163,14 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
             const SizedBox(height: 4),
             Text(
               _isADHD
-                  ? 'Ang may pulang bandila ay binibilang na sintomas ("Madalas" o "Palagi").'
-                  : 'Ang may pulang bandila ay nagdagdag ng risk point sa kabuuang score.',
+                  ? tr(
+                      'Ang may pulang bandila ay binibilang na sintomas ("Madalas" o "Palagi").',
+                      'Answers with a red flag are counted as symptoms ("Often" or "Very Often").',
+                    )
+                  : tr(
+                      'Ang may pulang bandila ay nagdagdag ng risk point sa kabuuang score.',
+                      'Answers with a red flag added a risk point to the total score.',
+                    ),
               style: TextStyle(
                 fontSize: 12,
                 color: AppColors.textMuted,
@@ -235,8 +250,11 @@ class _ScreeningDetailScreenState extends State<ScreeningDetailScreen> {
                                       const SizedBox(width: 4),
                                       Text(
                                         _isADHD
-                                            ? '+1 sintomas'
-                                            : '+1 risk point',
+                                            ? tr('+1 sintomas', '+1 symptom')
+                                            : tr(
+                                                '+1 risk point',
+                                                '+1 risk point',
+                                              ),
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,

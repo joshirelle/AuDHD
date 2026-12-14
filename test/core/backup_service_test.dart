@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
+import 'package:kiko_app/core/i18n/country_controller.dart';
 import 'package:kiko_app/core/models/schedule_task.dart';
 import 'package:kiko_app/core/services/backup_service.dart';
 import 'package:kiko_app/data/models/behavior_log.dart';
@@ -104,6 +105,7 @@ void main() {
     await HiveService.setDswdRequirementReady('medical_abstract', true);
     await HiveService.setScheduleTaskHidden('default_aaral', true);
     await HiveService.getScheduleOrderBox().put('default_almusal', 3);
+    await CountryController.set('PH');
     await HiveService.getPrefsBox().put('selected_language', 'eng');
   }
 
@@ -129,6 +131,7 @@ void main() {
 
   setUp(() async {
     await wipe();
+    CountryController.refreshFromStorage();
     await HiveService.getBackupMetaBox().clear();
   });
 
@@ -141,6 +144,7 @@ void main() {
     final reloaded = jsonDecode(jsonEncode(payload)) as Map<String, dynamic>;
 
     await wipe();
+    await CountryController.set('US');
     await BackupService.restorePayload(reloaded);
 
     final restoredProfile = HiveService.getChildProfile()!;
@@ -181,6 +185,8 @@ void main() {
     expect(HiveService.isScheduleTaskHidden('default_aaral'), isTrue);
     expect(HiveService.getScheduleOrderBox().get('default_almusal'), 3);
     expect(HiveService.getPrefsBox().get('selected_language'), 'eng');
+    expect(HiveService.getPrefsBox().get('selected_country'), 'PH');
+    expect(CountryController.current, 'PH');
   });
 
   test('the PIN never leaves the device inside a backup', () async {

@@ -28,6 +28,10 @@ class ScreeningQuestionView extends StatelessWidget {
   final String questionText;
   final String questionEnglish;
   final String example;
+
+  /// Maikling paliwanag sa ilalim ng tanong, gaya ng kung bakit nasa English
+  /// ito.
+  final String? note;
   final List<ScreeningChoice> choices;
   final VoidCallback onBack;
 
@@ -40,6 +44,7 @@ class ScreeningQuestionView extends StatelessWidget {
     required this.questionText,
     required this.questionEnglish,
     required this.example,
+    this.note,
     required this.choices,
     required this.onBack,
   });
@@ -142,6 +147,18 @@ class ScreeningQuestionView extends StatelessWidget {
                 color: AppColors.textMuted,
                 height: 1.35,
                 fontStyle: FontStyle.italic,
+                fontFamily: 'Nunito',
+              ),
+            ),
+          ],
+          if (note != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              note!,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textMuted,
+                height: 1.35,
                 fontFamily: 'Nunito',
               ),
             ),

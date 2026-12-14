@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import '../../core/i18n/language_controller.dart';
 import '../../core/models/mood_type.dart';
 import '../../core/services/update_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../data/models/child_profile.dart';
 import '../../data/services/hive_service.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/app_branding_header.dart';
 import '../../widgets/kiko_card.dart';
 import '../../widgets/medical_disclaimer_sheet.dart';
@@ -16,6 +16,7 @@ import '../profile/profile_screen.dart';
 import '../profile/widgets/child_switcher.dart';
 import '../schedule/screens/visual_schedule_screen.dart';
 import '../sensory/screens/home_activities_screen.dart';
+import '../settings/screens/app_settings_screen.dart';
 import 'data/parent_tips.dart';
 import 'widgets/behavior_log_card.dart';
 import 'widgets/consultation_card.dart';
@@ -82,44 +83,29 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _startTour() {
+    final l10n = AppLocalizations.of(context)!;
     return HomeTourGuide.showIfNeeded(context, [
       TourStep(
         targetKey: _starKey,
-        title: tr('Ang bituin ni Kiko', "Kiko's stars"),
-        body: tr(
-          'Tumataas ito sa bawat larong natapos at milestone na naabot. '
-              'Pindutin para makita ang mga pabuyang itinakda mo para sa anak mo.',
-          'This goes up with every activity finished and milestone reached. '
-              'Tap it to see the rewards you have set for your child.',
-        ),
+        title: l10n.homeTourStarsTitle,
+        body: l10n.homeTourStarsBody,
       ),
       TourStep(
         targetKey: _quickLinksKey,
-        title: tr('Tatlong maiikling pindutan', 'Three quick buttons'),
-        body: tr(
-          'Ang Bago ay kung ano ang naidagdag sa app. Ang Grupo ay ang '
-              'Facebook ng mga magulang. Ang I-rate ay bubukas sa Play Store.',
-          'New shows what was added to the app. Group opens the parents\' '
-              'Facebook. Rate opens the Play Store.',
-        ),
+        title: l10n.homeTourQuickLinksTitle,
+        body: l10n.homeTourQuickLinksBody,
       ),
       TourStep(
         targetKey: _navKey,
-        title: tr('Limang pangunahing bahagi', 'Five main sections'),
-        body: tr(
-          'Bahay para sa buod, Iskedyul para sa araw ng bata, Laro para sa '
-              'gawain sa bahay, Milestones para sa paglaki, at Profile para sa '
-              'detalye at PIN.',
-          'Home for the summary, Schedule for your child\'s day, Play for '
-              'things to do at home, Milestones for growth, and Profile for '
-              'details and the PIN.',
-        ),
+        title: l10n.homeTourSectionsTitle,
+        body: l10n.homeTourSectionsBody,
       ),
     ]);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -154,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // 4. Ang nasa bottom nav ay wala rito — isang daan lang bawat
               // destinasyon.
               Text(
-                tr('IBA PANG GAMIT', 'MORE TOOLS'),
+                l10n.homeMoreTools.toUpperCase(),
                 style: TextStyle(
                   color: AppColors.textDark,
                   fontSize: 15,
@@ -196,6 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // --- WIDGET COMPONENTS ---
 
   Widget _buildHeader() {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -232,23 +219,45 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        StarBadgeWidget(key: _starKey),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              onPressed: _openSettings,
+              icon: const Icon(Icons.settings_rounded),
+              color: AppColors.textMuted,
+              tooltip: l10n.settings,
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            ),
+            const SizedBox(width: 4),
+            StarBadgeWidget(key: _starKey),
+          ],
+        ),
       ],
+    );
+  }
+
+  Future<void> _openSettings() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (context) => const AppSettingsScreen()),
     );
   }
 
   /// Icon at hindi card: kailangan itong laging maabot, pero hindi ito ang
   /// dahilan kung bakit binubuksan ng magulang ang app.
   Widget _buildDisclaimerButton() {
+    final title = MedicalDisclaimerSheet.title(context);
     return Semantics(
       button: true,
-      label: MedicalDisclaimerSheet.title,
+      label: title,
       child: IconButton(
         onPressed: () => MedicalDisclaimerSheet.show(context),
         icon: const Icon(Icons.info_outline_rounded),
         color: AppColors.warning,
         iconSize: 22,
-        tooltip: MedicalDisclaimerSheet.title,
+        tooltip: title,
         visualDensity: VisualDensity.compact,
         padding: EdgeInsets.zero,
         constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
@@ -272,6 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
               final name = child?.displayName.trim();
               final hasName = name != null && name.isNotEmpty;
               final now = DateTime.now();
+              final l10n = AppLocalizations.of(context)!;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -296,14 +306,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: 4),
                         Text(
                           hasName
-                              ? tr(
-                                  'Narito ulit tayo para kay $name.',
-                                  'We are here again for $name.',
-                                )
-                              : tr(
-                                  'Narito ulit tayo para sa inyo.',
-                                  'We are here again for you.',
-                                ),
+                              ? l10n.welcomeBackNamed(name)
+                              : l10n.welcomeBack,
                           style: const TextStyle(
                             fontSize: 13,
                             color: AppColors.textDark,
@@ -352,6 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Para sa magulang, hindi sa bata. Ang tag ng bata ay nagdaragdag lang sa
   /// mapagpipilian — opsyonal ito, kaya hindi puwedeng ito ang batayan.
   Widget _buildParentTip(ChildProfile? child) {
+    final l10n = AppLocalizations.of(context)!;
     final tip = ParentTips.forDay(
       DateTime.now(),
       child?.supportFocus ?? const [],
@@ -376,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(width: 7),
               Text(
-                tr('PARA SA IYO NGAYON', 'FOR YOU TODAY'),
+                l10n.homeParentTipLabel.toUpperCase(),
                 style: const TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.bold,
@@ -412,6 +417,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildMoodRow() {
+    final l10n = AppLocalizations.of(context)!;
     final stored = _selectedMood;
     final mood = MoodType.fromName(stored);
 
@@ -442,9 +448,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                stored == null
-                    ? tr('Itala ang mood ngayong araw', "Log today's mood")
-                    : MoodType.labelFor(stored),
+                stored == null ? l10n.homeLogMood : MoodType.labelFor(stored),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -467,6 +471,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildBottomNavigationBar() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       key: _navKey,
       decoration: BoxDecoration(
@@ -494,15 +499,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               // `Expanded` at hindi `spaceAround`: sa lima, ang mahabang salita ay
               // aagaw ng puwang sa katabi nito.
-              _buildNavItem(0, Icons.home_rounded, tr('Bahay', 'Home')),
-              _buildNavItem(1, Icons.route_rounded, tr('Iskedyul', 'Schedule')),
-              _buildNavItem(2, Icons.sports_esports_rounded, tr('Laro', 'Play')),
-              _buildNavItem(
-                3,
-                Icons.stairs_rounded,
-                tr('Milestones', 'Milestones'),
-              ),
-              _buildNavItem(4, Icons.person_rounded, tr('Profile', 'Profile')),
+              _buildNavItem(0, Icons.home_rounded, l10n.homeTabHome),
+              _buildNavItem(1, Icons.route_rounded, l10n.homeTabSchedule),
+              _buildNavItem(2, Icons.sports_esports_rounded, l10n.homeTabPlay),
+              _buildNavItem(3, Icons.stairs_rounded, l10n.homeTabMilestones),
+              _buildNavItem(4, Icons.person_rounded, l10n.homeTabProfile),
             ],
           ),
         ),

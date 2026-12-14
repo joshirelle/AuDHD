@@ -1,0 +1,76 @@
+{
+  "@@locale": "fa_AF",
+  "settings": "تنظیمات",
+  "languageAndCountry": "زبان و کشور",
+  "countrySetsLanguage": "زبان برنامه بر اساس زبان مادری بیشتر مردم کشور انتخاب‌شده تعیین می‌شود. می‌توانید در پایین زبان دیگری انتخاب کنید.",
+  "appLanguage": "زبان",
+  "country": "کشور",
+  "chooseOrSearchCountry": "یک کشور را انتخاب یا جست‌وجو کنید",
+  "chooseCountryForGuides": "برای نمایش راهنماهای مرتبط، یک کشور انتخاب کنید.",
+  "deviceSuggestion": "پیشنهاد دستگاه: {countryName}. برای تأیید انتخاب کنید.",
+  "@deviceSuggestion": {
+    "description": "پیشنهاد منطقهٔ دستگاه که کاربر باید آن را تأیید کند.",
+    "placeholders": {
+      "countryName": {
+        "type": "String"
+      }
+    }
+  },
+  "skip": "رد کردن",
+  "next": "بعدی",
+  "visitGroup": "دیدن گروه",
+  "onboardingCommunityMessage": "تنها نیستید — گروهی از والدین هم هستند که این مسیر را می‌گذرانند.",
+  "onboardingSupportTitle": "حمایت در\nخانه",
+  "onboardingSupportBody": "برای والدینی که می‌خواهند هر روز فرزندشان را راهنمایی کنند، حتی وقتی مرکز درمانی دور است یا هزینهٔ زیادی دارد.",
+  "onboardingSupportOffline": "همهٔ بخش‌ها بدون اینترنت کار می‌کنند",
+  "onboardingSupportExplains": "در هر بخش توضیح داده شده که چه کاری انجام دهید",
+  "onboardingSupportObserve": "برای مشاهده است، نه تشخیص",
+  "onboardingRoutineTitle": "برنامه و\nاحساسات",
+  "onboardingRoutineBody": "به فرزندتان نشان دهید بعد چه می‌شود و احساس امروز او را ثبت کنید.",
+  "onboardingRoutineVisualSchedule": "برنامهٔ تصویری برای کارهای روزانه",
+  "onboardingRoutineCustom": "برنامه‌های روزمرهٔ خود را اضافه کنید",
+  "onboardingRoutineFeelings": "۱۶ احساس، فقط با یک لمس",
+  "onboardingSensoryTitle": "حسی و\nرفتاری",
+  "onboardingSensoryBody": "بفهمید چه چیزی باعث بروز بحران رفتاری می‌شود و کدام فعالیت‌ها به فرزندتان کمک می‌کند.",
+  "onboardingSensoryProfile": "پروفایل حسی در پنج حس",
+  "onboardingSensoryActivities": "فعالیت‌های خانگی با تایمر",
+  "onboardingSensoryIncidents": "ثبت رویدادها با استفاده از مدل ABC",
+  "onboardingMilestonesTitle": "نقاط عطف\nو ستاره‌ها",
+  "onboardingMilestonesBody": "رشد فرزندتان را دنبال کنید و هر موفقیت را به پاداشی در زندگی واقعی تبدیل کنید.",
+  "onboardingMilestonesAreas": "نقاط عطف در چهار حوزهٔ رشد",
+  "onboardingMilestonesStars": "برای هر کار تکمیل‌شده یک ستاره",
+  "onboardingMilestonesRewards": "شما پاداش‌ها را تعیین می‌کنید",
+  "onboardingReportsTitle": "گزارش‌ها و\nحریم خصوصی",
+  "onboardingReportsBody": "یک فایل PDF برای بردن به جلسهٔ مشاوره — و داده‌هایی که هرگز از تلفن شما خارج نمی‌شوند.",
+  "onboardingReportsComplete": "گزارش کامل برای متخصص رشد و تکامل کودکان",
+  "onboardingReportsOffline": "بدون نیاز به حساب کاربری یا اینترنت",
+  "onboardingReportsProtection": "محافظت‌شده با PIN یا اثر انگشت",
+  "disclaimerTitle": "یادداشت مهم صحی",
+  "disclaimerHeadline": "این جایگزین تشخیص نیست.",
+  "disclaimerBody": "اپلیکیشن AuDHD راهنمایی برای حمایت در خانه است و جایگزین تشخیص رسمی توسط متخصص رشد و تکامل کودکان نیست. کودک ممکن است نشانه‌هایی شبیه این موارد داشته باشد، بدون آن‌که آن وضعیت را داشته باشد — یا اصلاً هیچ وضعیت صحی نداشته باشد. برای ارزیابی درست، با یک متخصص مشورت کنید.",
+  "disclaimerScope": "این برنامه برای هر پدر و مادری است که کودکی با نیازهای ویژه بزرگ می‌کند — اوتیسم، ADHD، تأخیر گفتاری، یا هنوز پاسخی دریافت نکرده است.",
+  "disclaimerAcknowledge": "متوجه شدم",
+  "homeTourStarsTitle": "ستاره‌های کیکو",
+  "homeTourStarsBody": "این عدد با هر فعالیتی که تمام می‌شود و هر نقطهٔ عطفی که به دست می‌آید، افزایش می‌یابد. برای دیدن پاداش‌هایی که برای فرزندتان تعیین کرده‌اید، روی آن بزنید.",
+  "homeTourQuickLinksTitle": "سه دکمهٔ سریع",
+  "homeTourQuickLinksBody": "بخش تازه‌ها مواردی را نشان می‌دهد که به برنامه افزوده شده‌اند. گروه، صفحهٔ فیس‌بوک والدین را باز می‌کند. گزینهٔ امتیازدهی، فروشگاه Play را باز می‌کند.",
+  "homeTourSectionsTitle": "پنج بخش اصلی",
+  "homeTourSectionsBody": "خانه برای خلاصه، برنامه برای روز فرزندتان، بازی برای فعالیت‌های خانگی، نقاط عطف برای رشد، و نمایه برای جزئیات و PIN.",
+  "homeMoreTools": "ابزارهای بیشتر",
+  "welcomeBackNamed": "برای {childName} دوباره اینجا هستیم.",
+  "@welcomeBackNamed": {
+    "placeholders": {
+      "childName": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBack": "دوباره در کنار شما هستیم.",
+  "homeParentTipLabel": "برای شما امروز",
+  "homeLogMood": "ثبت احساس امروز",
+  "homeTabHome": "خانه",
+  "homeTabSchedule": "برنامه",
+  "homeTabPlay": "بازی",
+  "homeTabMilestones": "نقاط عطف",
+  "homeTabProfile": "نمایه"
+}

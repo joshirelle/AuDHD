@@ -88,10 +88,9 @@ class _SensoryChecklistScreenState extends State<SensoryChecklistScreen> {
     return ScreeningQuestionView(
       currentIndex: _currentIndex,
       totalCount: questions.length,
-      tagLabel: tr(
-        'TANONG #${_currentIndex + 1}',
-        'QUESTION #${_currentIndex + 1}',
-      ),
+      tagLabel: trArgs('TANONG #{number}', 'QUESTION #{number}', {
+        'number': _currentIndex + 1,
+      }),
       category: ScreeningCategory.forSensory(currentQ.domain),
       questionText: currentQ.textTagalog,
       questionEnglish: '',

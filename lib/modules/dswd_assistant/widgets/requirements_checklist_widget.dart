@@ -58,7 +58,11 @@ class _RequirementsChecklistWidgetState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            tr('$ready sa $total naihanda', '$ready of $total prepared'),
+            trArgs(
+              '{ready} sa {total} naihanda',
+              '{ready} of {total} prepared',
+              {'ready': ready, 'total': total},
+            ),
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
@@ -85,10 +89,11 @@ class _RequirementsChecklistWidgetState
                     'Maaaring may hingin pang ibang papel ang opisina.',
                     'The office may still ask for other papers.',
                   )
-                : tr(
-                    'Para kay $childName. Maaaring may hingin pang ibang papel '
+                : trArgs(
+                    'Para kay {name}. Maaaring may hingin pang ibang papel '
                         'ang opisina.',
-                    'For $childName. The office may still ask for other papers.',
+                    'For {name}. The office may still ask for other papers.',
+                    {'name': childName},
                   ),
             style: const TextStyle(
               fontSize: 12,

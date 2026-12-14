@@ -219,10 +219,9 @@ class ActivityDetailSheet extends StatelessWidget {
                     size: 26,
                   ),
                   label: Text(
-                    tr(
-                      'Simulan (${activity.estimatedMinutes} min)',
-                      'Start (${activity.estimatedMinutes} min)',
-                    ),
+                    trArgs('Simulan ({minutes} min)', 'Start ({minutes} min)', {
+                      'minutes': activity.estimatedMinutes,
+                    }),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,

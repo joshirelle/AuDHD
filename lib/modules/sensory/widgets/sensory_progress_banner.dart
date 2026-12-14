@@ -34,9 +34,10 @@ class SensoryProgressBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr(
-                    '$completedCount sa $totalCount na gawain ang natapos ngayon!',
-                    '$completedCount of $totalCount activities done today!',
+                  trArgs(
+                    '{done} sa {total} na gawain ang natapos ngayon!',
+                    '{done} of {total} activities done today!',
+                    {'done': completedCount, 'total': totalCount},
                   ),
                   style: const TextStyle(
                     fontSize: 14,

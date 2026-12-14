@@ -205,7 +205,9 @@ class _AddBehaviorLogScreenState extends State<AddBehaviorLogScreen> {
 
               Center(
                 child: Text(
-                  tr('HAKBANG ${_currentStep + 1}', 'STEP ${_currentStep + 1}'),
+                  trArgs('HAKBANG {step}', 'STEP {step}', {
+                    'step': _currentStep + 1,
+                  }),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
@@ -489,17 +491,14 @@ class _AddBehaviorLogScreenState extends State<AddBehaviorLogScreen> {
     return DropdownButtonFormField<int>(
       initialValue: _durationMinutes,
       decoration: const InputDecoration(border: OutlineInputBorder()),
-      items: [
-        5,
-        10,
-        15,
-        20,
-        30,
-        45,
-        60,
-        90,
-        120,
-      ].map((m) => DropdownMenuItem(value: m, child: Text('$m mins'))).toList(),
+      items: [5, 10, 15, 20, 30, 45, 60, 90, 120]
+          .map(
+            (m) => DropdownMenuItem(
+              value: m,
+              child: Text(trArgs('{m} minuto', '{m} mins', {'m': m})),
+            ),
+          )
+          .toList(),
       onChanged: (v) => setState(() => _durationMinutes = v ?? 10),
     );
   }

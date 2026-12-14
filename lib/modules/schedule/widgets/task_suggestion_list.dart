@@ -37,10 +37,9 @@ class TaskSuggestionList extends StatelessWidget {
           ..._buildByTime(TaskSuggestions.all)
         else ...[
           _buildHeader(
-            tr(
-              'PARA KAY ${child.displayName.toUpperCase()}',
-              'FOR ${child.displayName.toUpperCase()}',
-            ),
+            trArgs('PARA KAY {name}', 'FOR {name}', {
+              'name': child.displayName.toUpperCase(),
+            }),
             note: tr(
               'Nakabatay sa mga tag sa profile niya. Nakikita mo pa rin ang '
                   'lahat sa ibaba.',
