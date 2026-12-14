@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/i18n/language_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/adhd_question.dart';
+import '../widgets/official_question_text.dart';
 import '../widgets/screening_category.dart';
 import '../widgets/screening_question_view.dart';
 import 'adhd_result_screen.dart';
@@ -74,41 +76,53 @@ class _ADHDScreeningScreenState extends State<ADHDScreeningScreen> {
 
     final currentQ = _questions[_currentIndex];
     final selected = _scores[currentQ.id];
+    final text = OfficialQuestionText.choose(
+      tagalog: currentQ.textTagalog,
+      english: currentQ.textEnglish,
+      exampleTagalog: currentQ.exampleTagalog,
+    );
 
     return ScreeningQuestionView(
       currentIndex: _currentIndex,
       totalCount: _questions.length,
-      tagLabel:
-          'TANONG #${currentQ.number}  \u2022  ${currentQ.category.toUpperCase()}',
+      tagLabel: trArgs(
+        'TANONG #{number}  \u2022  {category}',
+        'QUESTION #{number}  \u2022  {category}',
+        {
+          'number': currentQ.number,
+          'category': currentQ.category.toUpperCase(),
+        },
+      ),
       category: ScreeningCategory.forVanderbilt(currentQ.category),
-      questionText: currentQ.textTagalog,
-      questionEnglish: currentQ.textEnglish,
-      example: currentQ.exampleTagalog,
+      questionText: text.question,
+      questionEnglish: text.secondary,
+      example: text.example,
+      note: text.note,
       onBack: _goBack,
       choices: [
         ScreeningChoice(
-          label: 'Hindi Kailanman',
+          label: tr('Hindi Kailanman', 'Never'),
           color: AppColors.mintGreen,
           textColor: AppColors.mintInk,
           isSelected: selected == 0,
           onPressed: () => _answerQuestion(0),
         ),
         ScreeningChoice(
-          label: 'Minsan',
+          label: tr('Minsan', 'Occasionally'),
           color: AppColors.skyBlue,
           textColor: AppColors.skyInk,
           isSelected: selected == 1,
           onPressed: () => _answerQuestion(1),
         ),
         ScreeningChoice(
-          label: 'Madalas',
+          label: tr('Madalas', 'Often'),
           color: AppColors.butterYellow,
           textColor: AppColors.butterInk,
           isSelected: selected == 2,
           onPressed: () => _answerQuestion(2),
         ),
         ScreeningChoice(
-          label: 'Palagi',
+          label: tr('Palagi', 'Very Often'),
           color: AppColors.coralPeach,
           textColor: AppColors.coralInk,
           isSelected: selected == 3,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/country_controller.dart';
 import '../../../core/i18n/language_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/services/hive_service.dart';
@@ -70,19 +71,20 @@ class WhatsNewSheet extends StatelessWidget {
       ),
       open: (host) => _go(host, const ProfileScreen()),
     ),
-    _NewThing(
-      Icons.volunteer_activism_rounded,
-      tr('Tulong sa gastos mula sa DSWD', 'Help with the cost from the DSWD'),
-      tr(
-        'Bagong gabay sa paghingi ng Guarantee Letter sa ilalim ng AICS: ano '
-            'ang dalhin, ano ang mangyayari sa loob ng opisina, at saan pumunta. '
-            'Puwede itong ibawas sa bayad sa pagsusuri at therapy.',
-        'A new guide to asking for a guarantee letter under AICS: what to '
-            'bring, what happens inside the office, and where to go. It can be '
-            'taken off the cost of an assessment and therapy.',
+    if (CountryController.isPhilippines)
+      _NewThing(
+        Icons.volunteer_activism_rounded,
+        tr('Tulong sa gastos mula sa DSWD', 'Help with the cost from the DSWD'),
+        tr(
+          'Bagong gabay sa paghingi ng Guarantee Letter sa ilalim ng AICS: ano '
+              'ang dalhin, ano ang mangyayari sa loob ng opisina, at saan pumunta. '
+              'Puwede itong ibawas sa bayad sa pagsusuri at therapy.',
+          'A new guide to asking for a guarantee letter under AICS: what to '
+              'bring, what happens inside the office, and where to go. It can be '
+              'taken off the cost of an assessment and therapy.',
+        ),
+        open: (host) => _go(host, const DswdAssistantScreen()),
       ),
-      open: (host) => _go(host, const DswdAssistantScreen()),
-    ),
     _NewThing(
       Icons.stairs_rounded,
       tr('Milestones mula sa CDC', 'Milestones from the CDC'),

@@ -1,7 +1,27 @@
+import 'package:intl/intl.dart';
+
 import '../i18n/language_controller.dart';
 
 /// Iisang anyo ng petsa sa buong app: `Agosto 16, 2026`.
 class DateFormatter {
+  /// Ang ibang wika ay gumagamit ng `package:intl`, na may tamang anyo ng
+  /// petsa para sa bawat isa. `null` kapag Filipino o English, o kapag hindi
+  /// pa naihahanda ang datos ng wika (gaya sa ilang test).
+  static String? _intl(String Function(String locale) format) {
+    final language = LanguageController.current;
+    if (!language.usesCatalog) return null;
+    try {
+      return format(language.intlLocale);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Pinaikling pangalan ng buwan (1–12) sa wikang hindi Filipino o
+  /// English, gaya sa pagpili ng kaarawan; `null` para sa dalawang iyon.
+  static String? shortMonthName(int month) =>
+      _intl((locale) => DateFormat.LLL(locale).format(DateTime(2000, month)));
+
   static const List<String> _monthsFil = [
     'Enero',
     'Pebrero',
@@ -33,7 +53,9 @@ class DateFormatter {
   ];
 
   static String longDate(DateTime date) {
-    final months = LanguageController.isEnglish ? _monthsEng : _monthsFil;
+    final localized = _intl((l) => DateFormat.yMMMMd(l).format(date));
+    if (localized != null) return localized;
+    final months = LanguageController.isFilipino ? _monthsFil : _monthsEng;
     return '${months[date.month - 1]} ${date.day}, ${date.year}';
   }
 
@@ -60,8 +82,12 @@ class DateFormatter {
   /// Halimbawa: `Lunes, Setyembre 7`. Walang taon — araw-araw itong nakikita,
   /// at ang taon ay ingay doon.
   static String weekdayAndDay(DateTime date) {
-    final weekdays = LanguageController.isEnglish ? _weekdaysEng : _weekdaysFil;
-    final months = LanguageController.isEnglish ? _monthsEng : _monthsFil;
+    final localized = _intl((l) => DateFormat.MMMMEEEEd(l).format(date));
+    if (localized != null) return localized;
+    final weekdays = LanguageController.isFilipino
+        ? _weekdaysFil
+        : _weekdaysEng;
+    final months = LanguageController.isFilipino ? _monthsFil : _monthsEng;
     return '${weekdays[date.weekday - 1]}, '
         '${months[date.month - 1]} ${date.day}';
   }
@@ -75,7 +101,13 @@ class DateFormatter {
     final month = parts.length == 2 ? int.tryParse(parts[1]) : null;
     if (month == null || month < 1 || month > 12) return raw;
 
-    final months = LanguageController.isEnglish ? _monthsEng : _monthsFil;
+    final year = int.tryParse(parts[0]);
+    final localized = year == null
+        ? null
+        : _intl((l) => DateFormat.yMMMM(l).format(DateTime(year, month)));
+    if (localized != null) return localized;
+
+    final months = LanguageController.isFilipino ? _monthsFil : _monthsEng;
     return '${months[month - 1]} ${parts[0]}';
   }
 

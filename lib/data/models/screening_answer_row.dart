@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
+import '../../core/i18n/language_controller.dart';
 import '../../core/services/mchat_scoring.dart';
 import '../../core/services/vanderbilt_scoring.dart';
 import 'adhd_question.dart';
@@ -8,12 +9,20 @@ import 'screening_result.dart';
 
 /// Pinagsanib na anyo ng isang sagot para iisa lang ang pinagmumulan ng screen at ng PDF.
 class ScreeningAnswerRow {
-  static const List<String> _adhdLabels = [
-    'Hindi Kailanman',
-    'Minsan',
-    'Madalas',
-    'Palagi',
+  static List<String> get _adhdLabels => [
+    tr('Hindi Kailanman', 'Never'),
+    tr('Minsan', 'Occasionally'),
+    tr('Madalas', 'Often'),
+    tr('Palagi', 'Very Often'),
   ];
+
+  /// Tagalog para sa Filipino; English sa ibang wika, dahil walang sariling
+  /// salin ang mga tanong ng screening (tingnan ang `OfficialQuestionText`).
+  static String _questionText(String tagalog, String english) =>
+      LanguageController.isFilipino ? tagalog : english;
+
+  static String _missing(String id) =>
+      trArgs('Tanong {id}', 'Question {id}', {'id': id});
 
   final int number;
   final String text;
@@ -56,8 +65,13 @@ class ScreeningAnswerRow {
       for (final entry in result.answers.entries)
         ScreeningAnswerRow(
           number: byId[entry.key]?.questionNumber ?? 0,
-          text: byId[entry.key]?.textTagalog ?? 'Tanong ${entry.key}',
-          answerLabel: entry.value == true ? 'OO' : 'HINDI',
+          text: byId[entry.key] == null
+              ? _missing(entry.key)
+              : _questionText(
+                  byId[entry.key]!.textTagalog,
+                  byId[entry.key]!.textEnglish,
+                ),
+          answerLabel: entry.value == true ? tr('OO', 'YES') : tr('HINDI', 'NO'),
           // Sa items 2, 5 at 12 ang "OO" ang at-risk na sagot, kaya hindi sapat ang oo/hindi bilang batayan.
           isAtRisk:
               byId[entry.key] != null &&
@@ -80,7 +94,12 @@ class ScreeningAnswerRow {
       for (final entry in result.answers.entries)
         ScreeningAnswerRow(
           number: byId[entry.key]?.number ?? 0,
-          text: byId[entry.key]?.textTagalog ?? 'Tanong ${entry.key}',
+          text: byId[entry.key] == null
+              ? _missing(entry.key)
+              : _questionText(
+                  byId[entry.key]!.textTagalog,
+                  byId[entry.key]!.textEnglish,
+                ),
           answerLabel: _adhdLabels[(entry.value as int).clamp(0, 3)],
           // Sa Vanderbilt, "Madalas" (2) pataas lang ang binibilang na sintomas.
           isAtRisk: (entry.value as int) >= VanderbiltScoring.symptomThreshold,

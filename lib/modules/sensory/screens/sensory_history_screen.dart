@@ -214,7 +214,9 @@ class SensoryHistoryScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Checklist #$number',
+                      trArgs('Checklist #{number}', 'Checklist #{number}', {
+                        'number': number,
+                      }),
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,

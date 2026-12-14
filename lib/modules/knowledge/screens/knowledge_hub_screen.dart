@@ -101,10 +101,9 @@ class _KnowledgeHubScreenState extends State<KnowledgeHubScreen> {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
           sliver: SliverToBoxAdapter(
             child: _buildSectionHeader(
-              tr(
-                'PARA KAY ${child.displayName.toUpperCase()}',
-                'FOR ${child.displayName.toUpperCase()}',
-              ),
+              trArgs('PARA KAY {name}', 'FOR {name}', {
+                'name': child.displayName.toUpperCase(),
+              }),
               note: tr(
                 'Nakabatay sa mga tag sa profile niya. Nakikita mo pa rin ang '
                     'lahat sa ibaba.',

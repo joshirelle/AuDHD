@@ -5,6 +5,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../core/constants/behavior_constants.dart';
 import '../../../core/i18n/language_controller.dart';
 import '../../../core/models/mood_type.dart';
+import '../../../core/services/pdf_fonts.dart';
 import '../../../core/services/pdf_report_theme.dart';
 import '../../../data/models/behavior_log.dart';
 import '../../../data/models/sensory_profile_result.dart';
@@ -39,9 +40,10 @@ class DoctorPdfService {
     final moods = HiveService.getMoodsInRange(cutoff, now);
     final logo = await _loadLogo();
 
-    final pdf = pw.Document();
+    final pdf = pw.Document(theme: await PdfFonts.theme());
     pdf.addPage(
       pw.MultiPage(
+        textDirection: PdfFonts.direction,
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (context) => [
@@ -66,11 +68,14 @@ class DoctorPdfService {
           ),
           pw.SizedBox(height: 10),
           pw.Text(
-            tr(
-              'Saklaw ng ulat: huling $rangeDays araw '
-                  '(${PdfReportTheme.formatDate(cutoff)} - ${PdfReportTheme.formatDate(now)})',
-              'Report period: last $rangeDays days '
-                  '(${PdfReportTheme.formatDate(cutoff)} - ${PdfReportTheme.formatDate(now)})',
+            trArgs(
+              'Saklaw ng ulat: huling {days} araw ({start} - {end})',
+              'Report period: last {days} days ({start} - {end})',
+              {
+                'days': rangeDays,
+                'start': PdfReportTheme.formatDate(cutoff),
+                'end': PdfReportTheme.formatDate(now),
+              },
             ),
             style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
           ),
@@ -161,9 +166,10 @@ class DoctorPdfService {
           ),
           pw.SizedBox(height: 4),
           pw.Text(
-            tr(
-              'Naitala ng magulang sa $total araw. Hindi ito klinikal na sukatan.',
-              'Recorded by the parent on $total days. This is not a clinical measure.',
+            trArgs(
+              'Naitala ng magulang sa {count} araw. Hindi ito klinikal na sukatan.',
+              'Recorded by the parent on {count} days. This is not a clinical measure.',
+              {'count': total},
             ),
             style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
           ),
@@ -184,11 +190,14 @@ class DoctorPdfService {
                       borderRadius: pw.BorderRadius.circular(4),
                     ),
                     child: pw.Text(
-                      tr(
-                        '${entry.key}: ${entry.value} araw '
-                            '(${(entry.value / total * 100).round()}%)',
-                        '${entry.key}: ${entry.value} days '
-                            '(${(entry.value / total * 100).round()}%)',
+                      trArgs(
+                        '{mood}: {count} araw ({percent}%)',
+                        '{mood}: {count} days ({percent}%)',
+                        {
+                          'mood': entry.key,
+                          'count': entry.value,
+                          'percent': (entry.value / total * 100).round(),
+                        },
                       ),
                       style: pw.TextStyle(
                         fontSize: 10,
@@ -209,9 +218,10 @@ class DoctorPdfService {
     int days,
     Map<String, String> moods,
   ) {
-    final title = tr(
-      '1. Tala ng Ugali (A-B-C) - huling $days araw',
-      '1. Behavior Log (A-B-C) - last $days days',
+    final title = trArgs(
+      '1. Tala ng Ugali (A-B-C) - huling {days} araw',
+      '1. Behavior Log (A-B-C) - last {days} days',
+      {'days': days},
     );
 
     if (logs.isEmpty) {
@@ -299,7 +309,9 @@ class DoctorPdfService {
                   .map(
                     (e) => PdfReportTheme.profileRow(
                       BehaviorConstants.localize(e.key),
-                      tr('${e.value} ulit', '${e.value} times'),
+                      trArgs('{count} ulit', '{count} times', {
+                        'count': e.value,
+                      }),
                     ),
                   ),
           ],
@@ -310,9 +322,9 @@ class DoctorPdfService {
         headers: [
           tr('Petsa / Oras', 'Date / Time'),
           'A - B - C',
-          'Mood',
+          tr('Mood', 'Mood'),
           tr('Tindi', 'Level'),
-          'Min',
+          tr('Min', 'Min'),
         ],
         cellDecoration: (column, data, row) => pw.BoxDecoration(
           color: column == 2
@@ -342,7 +354,9 @@ class DoctorPdfService {
             final tags = log.sensoryTriggers
                 .map(BehaviorConstants.localize)
                 .join(', ');
-            abc.write('\nTags: $tags');
+            abc.write(
+              '\n${trArgs('Mga Tag: {tags}', 'Tags: {tags}', {'tags': tags})}',
+            );
           }
           return [
             '${PdfReportTheme.formatDate(log.timestamp)}\n'
@@ -378,11 +392,10 @@ class DoctorPdfService {
     return [
       PdfReportTheme.sectionTitle(
         tr('2. Profile ng Pandama', '2. Sensory Profile'),
-        subtitle: tr(
-          'Pinakahuling assessment noong '
-              '${PdfReportTheme.formatDate(result.timestamp)}.',
-          'Latest assessment on '
-              '${PdfReportTheme.formatDate(result.timestamp)}.',
+        subtitle: trArgs(
+          'Pinakahuling assessment noong {date}.',
+          'Latest assessment on {date}.',
+          {'date': PdfReportTheme.formatDate(result.timestamp)},
         ),
       ),
       pw.SizedBox(height: 10),
@@ -485,11 +498,18 @@ class DoctorPdfService {
       PdfReportTheme.sectionTitle(tr('3. Rutina sa Bahay', '3. Home Routine')),
       pw.SizedBox(height: 8),
       pw.Text(
-        tr(
-          'Nasunod na rutina: $percent% ($done sa $possible na posible). '
-              'May naitalang gawain sa $activeDays sa $rangeDays araw.',
-          'Routine followed: $percent% ($done of $possible possible). '
-              'Tasks were recorded on $activeDays of $rangeDays days.',
+        trArgs(
+          'Nasunod na rutina: {percent}% ({done} sa {possible} na posible). '
+              'May naitalang gawain sa {activeDays} sa {rangeDays} araw.',
+          'Routine followed: {percent}% ({done} of {possible} possible). '
+              'Tasks were recorded on {activeDays} of {rangeDays} days.',
+          {
+            'percent': percent,
+            'done': done,
+            'possible': possible,
+            'activeDays': activeDays,
+            'rangeDays': rangeDays,
+          },
         ),
         style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey800),
       ),

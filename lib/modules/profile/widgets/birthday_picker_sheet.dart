@@ -218,9 +218,11 @@ class _BirthdayPickerSheetState extends State<_BirthdayPickerSheet> {
                   child: _buildWheel(
                     controller: _monthController,
                     count: 12,
-                    labelAt: (index) => LanguageController.isEnglish
-                        ? _monthsEng[index]
-                        : _monthsFil[index],
+                    labelAt: (index) =>
+                        DateFormatter.shortMonthName(index + 1) ??
+                        (LanguageController.isFilipino
+                            ? _monthsFil[index]
+                            : _monthsEng[index]),
                     isSelected: (index) => index + 1 == _month,
                     onChanged: (index) => setState(() {
                       _month = index + 1;

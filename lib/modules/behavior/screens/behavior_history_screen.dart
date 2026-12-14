@@ -173,7 +173,7 @@ class BehaviorHistoryScreen extends StatelessWidget {
     );
 
     // Malayang teksto ang pangalan, kaya sinasala ang mga bawal sa filename.
-    final safeName = (child?.name ?? 'Bata').replaceAll(
+    final safeName = (child?.name ?? tr('Bata', 'Child')).replaceAll(
       RegExp(r'[^A-Za-z0-9]+'),
       '_',
     );
@@ -228,7 +228,9 @@ class BehaviorHistoryScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  tr('${logs.length} insidente', '${logs.length} incidents'),
+                  trArgs('{count} insidente', '{count} incidents', {
+                    'count': logs.length,
+                  }),
                   style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
               ],
@@ -267,9 +269,15 @@ class BehaviorHistoryScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            tr(
-                              '${entry.value} ulit (${(percentage * 100).toStringAsFixed(0)}%)',
-                              '${entry.value} times (${(percentage * 100).toStringAsFixed(0)}%)',
+                            trArgs(
+                              '{count} ulit ({percent}%)',
+                              '{count} times ({percent}%)',
+                              {
+                                'count': entry.value,
+                                'percent': (percentage * 100).toStringAsFixed(
+                                  0,
+                                ),
+                              },
                             ),
                             style: TextStyle(
                               fontSize: 12,
@@ -340,7 +348,14 @@ class BehaviorHistoryScreen extends StatelessWidget {
                     border: Border.all(color: severityColor),
                   ),
                   child: Text(
-                    '${log.intensity}/5  •  ${log.durationMinutes} min',
+                    trArgs(
+                      '{intensity}/5  •  {minutes} min',
+                      '{intensity}/5  •  {minutes} min',
+                      {
+                        'intensity': log.intensity,
+                        'minutes': log.durationMinutes,
+                      },
+                    ),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,

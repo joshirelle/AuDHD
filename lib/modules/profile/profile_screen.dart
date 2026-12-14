@@ -10,7 +10,6 @@ import '../../data/models/child_profile.dart';
 import '../../data/services/hive_service.dart';
 import '../../widgets/child_avatar.dart';
 import '../../widgets/kiko_card.dart';
-import '../../widgets/language_chips.dart';
 import '../auth/screens/security_screen.dart';
 import 'child_editor_dialog.dart';
 import 'widgets/backup_card.dart';
@@ -43,25 +42,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final counts = HiveService.childDataCounts(child.id);
     final lines = <String>[
       if (counts['milestones']! > 0)
-        tr(
-          '${counts['milestones']} milestone na naabot',
-          '${counts['milestones']} milestones reached',
-        ),
+        trArgs('{count} milestone na naabot', '{count} milestones reached', {
+          'count': counts['milestones'],
+        }),
       if (counts['behavior']! > 0)
-        tr(
-          '${counts['behavior']} tala ng ugali',
-          '${counts['behavior']} behaviour logs',
-        ),
+        trArgs('{count} tala ng ugali', '{count} behaviour logs', {
+          'count': counts['behavior'],
+        }),
       if (counts['schedule']! > 0)
-        tr(
-          '${counts['schedule']} gawain sa iskedyul',
-          '${counts['schedule']} schedule tasks',
-        ),
+        trArgs('{count} gawain sa iskedyul', '{count} schedule tasks', {
+          'count': counts['schedule'],
+        }),
       if (counts['mood']! > 0)
-        tr(
-          '${counts['mood']} naitalang damdamin',
-          '${counts['mood']} recorded feelings',
-        ),
+        trArgs('{count} naitalang damdamin', '{count} recorded feelings', {
+          'count': counts['mood'],
+        }),
       if (child.photoFileName != null) tr('1 litrato', '1 photo'),
     ];
 
@@ -70,10 +65,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
-          tr(
-            'Burahin si ${child.displayName}?',
-            'Delete ${child.displayName}?',
-          ),
+          trArgs('Burahin si {name}?', 'Delete {name}?', {
+            'name': child.displayName,
+          }),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -374,10 +368,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 tr('Edad', 'Age'),
                 AgeFormatter.formatMonths(child.ageInMonthsOn(DateTime.now())),
               ),
-              const SizedBox(height: 12),
-              const Divider(height: 1, color: AppColors.divider),
-              const SizedBox(height: 12),
-              _buildLanguageRow(),
             ],
           ),
         ),
@@ -407,9 +397,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildEditableAvatar(ChildProfile child) {
     return Semantics(
       button: true,
-      label: tr(
-        'Palitan ang litrato ni ${child.name}',
-        'Change the photo of ${child.name}',
+      label: trArgs(
+        'Palitan ang litrato ni {name}',
+        'Change the photo of {name}',
+        {'name': child.name},
       ),
       child: GestureDetector(
         onTap: () => _changePhoto(child),
@@ -549,19 +540,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildLanguageRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          tr('Wika', 'Language'),
-          style: const TextStyle(fontSize: 13, color: AppColors.textDark),
-        ),
-        const LanguageChips(),
-      ],
     );
   }
 

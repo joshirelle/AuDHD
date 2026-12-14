@@ -16,15 +16,15 @@ class ScreeningDisclaimer extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.warning.withValues(alpha: 0.45)),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_rounded, size: 18, color: AppColors.warning),
-          SizedBox(width: 10),
+          const Icon(Icons.info_rounded, size: 18, color: AppColors.warning),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               ScreeningAttribution.disclaimer,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 12,
                 color: AppColors.textDark,
                 height: 1.4,

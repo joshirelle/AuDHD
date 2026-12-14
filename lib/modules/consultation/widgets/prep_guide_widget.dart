@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/country_controller.dart';
 import '../../../core/i18n/language_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../widgets/kiko_card.dart';
@@ -153,8 +154,15 @@ class PrepGuideWidget extends StatelessWidget {
           _buildStep(step, AppColors.skyBlueLight, AppColors.skyInk),
           const SizedBox(height: 12),
         ],
-        const SizedBox(height: 12),
-        _buildDswdLink(context),
+        ValueListenableBuilder<String?>(
+          valueListenable: CountryController.notifier,
+          builder: (context, country, _) => country == 'PH'
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: _buildDswdLink(context),
+                )
+              : const SizedBox.shrink(),
+        ),
       ],
     );
   }

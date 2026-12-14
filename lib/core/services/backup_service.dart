@@ -10,6 +10,7 @@ import '../../data/models/child_profile.dart';
 import '../../data/models/sensory_profile_result.dart';
 import '../../data/services/hive_service.dart';
 import '../../data/services/scoped_box.dart';
+import '../i18n/country_controller.dart';
 import '../i18n/language_controller.dart';
 import '../models/schedule_task.dart';
 import 'child_photo_service.dart';
@@ -62,7 +63,10 @@ class BackupService {
       );
 
       final uri = await FilePicker.saveFile(
-        dialogTitle: 'Saan ilalagay ang kopya?',
+        dialogTitle: tr(
+          'Saan ilalagay ang kopya?',
+          'Where should the copy be saved?',
+        ),
         fileName: _suggestedFileName(),
         bytes: bytes,
         mimeType: 'application/json',
@@ -73,14 +77,17 @@ class BackupService {
       }
 
       await _meta.put(_lastBackupKey, DateTime.now().toIso8601String());
-      return const BackupResult(
+      return BackupResult(
         BackupStatus.success,
-        'Nailigtas ang kopya ng datos.',
+        tr('Nailigtas ang kopya ng datos.', 'Your data copy has been saved.'),
       );
     } catch (_) {
-      return const BackupResult(
+      return BackupResult(
         BackupStatus.failure,
-        'Hindi nagawa ang kopya. Subukan ulit.',
+        tr(
+          'Hindi nagawa ang kopya. Subukan ulit.',
+          'The copy could not be made. Please try again.',
+        ),
       );
     }
   }
@@ -281,7 +288,7 @@ class BackupService {
   static Future<BackupResult> importFromFile() async {
     try {
       final picked = await FilePicker.pickFile(
-        dialogTitle: 'Piliin ang kopya ng datos',
+        dialogTitle: tr('Piliin ang kopya ng datos', 'Choose your data copy'),
         type: FileType.any,
       );
 
@@ -291,34 +298,49 @@ class BackupService {
 
       final decoded = jsonDecode(utf8.decode(await picked.readAsBytes()));
       if (decoded is! Map<String, dynamic> || decoded['app'] != 'AuDHD') {
-        return const BackupResult(
+        return BackupResult(
           BackupStatus.failure,
-          'Hindi ito kopya mula sa AuDHD.',
+          tr(
+            'Hindi ito kopya mula sa AuDHD.',
+            'This is not a copy from AuDHD.',
+          ),
         );
       }
 
       final format = decoded['format'];
       if (format is! int || format > _formatVersion) {
-        return const BackupResult(
+        return BackupResult(
           BackupStatus.failure,
-          'Gawa ito ng mas bagong bersyon. I-update muna ang app.',
+          tr(
+            'Gawa ito ng mas bagong bersyon. I-update muna ang app.',
+            'This was made by a newer version. Please update the app first.',
+          ),
         );
       }
 
       await restorePayload(decoded);
-      return const BackupResult(
+      return BackupResult(
         BackupStatus.success,
-        'Naibalik ang datos mula sa kopya.',
+        tr(
+          'Naibalik ang datos mula sa kopya.',
+          'Your data has been restored from the copy.',
+        ),
       );
     } on FormatException {
-      return const BackupResult(
+      return BackupResult(
         BackupStatus.failure,
-        'Sira o hindi mabasa ang file na ito.',
+        tr(
+          'Sira o hindi mabasa ang file na ito.',
+          'This file is damaged or cannot be read.',
+        ),
       );
     } catch (_) {
-      return const BackupResult(
+      return BackupResult(
         BackupStatus.failure,
-        'Hindi naibalik ang datos. Subukan ulit.',
+        tr(
+          'Hindi naibalik ang datos. Subukan ulit.',
+          'The data could not be restored. Please try again.',
+        ),
       );
     }
   }
@@ -403,7 +425,8 @@ class BackupService {
     await _restoreChildren(data, entries);
 
     // Nasa Hive na ang naibalik na wika pero luma pa ang hawak sa memorya.
-    LanguageController.refreshFromStorage();
+    await LanguageController.refreshFromStorage();
+    CountryController.refreshFromStorage();
 
     // Ang file na kababalik lang ay siya na mismong huling kopya niya. Kung
     // hindi ito isusulat, sasabihin ng app na wala siyang kopya kahit hawak

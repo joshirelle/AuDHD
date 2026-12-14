@@ -41,11 +41,13 @@ class Milestone {
   /// Para sa salitang walang katumbas sa Filipino: iniiwan ang Ingles at
   /// ipinapaliwanag, imbes na pilitin ang salin na lilituhin lang ang
   /// magulang. Wala itong silbi sa Ingles kaya doon ay tinatago.
-  String? get note => LanguageController.isEnglish ? null : _noteFil;
+  String? get note => LanguageController.isFilipino ? _noteFil : null;
 
   /// Taon kapag eksaktong nahahati sa 12; kung hindi, buwan. Ganito rin ang
   /// pagbibilang ng CDC — may banda silang 30 buwan.
   String get ageLabel => targetAgeMonths % 12 == 0
-      ? tr('${targetAgeMonths ~/ 12} taon', '${targetAgeMonths ~/ 12} years')
-      : tr('$targetAgeMonths buwan', '$targetAgeMonths months');
+      ? trArgs('{count} taon', '{count} years', {
+          'count': targetAgeMonths ~/ 12,
+        })
+      : trArgs('{count} buwan', '{count} months', {'count': targetAgeMonths});
 }

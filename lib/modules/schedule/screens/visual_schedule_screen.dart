@@ -195,6 +195,39 @@ class _VisualScheduleScreenState extends State<VisualScheduleScreen>
   Future<void> _confirmDelete(ScheduleTask task) async {
     final history = HiveService.scheduleHistoryFor(task.id);
     final childName = HiveService.getChildProfile()?.displayName;
+    final removeNote = trArgs(
+      'Aalisin sa iskedyul ang "{title}".',
+      'This will remove "{title}" from the schedule.',
+      {'title': task.title},
+    );
+    final deleteMessage = history.days == 0
+        ? removeNote
+        : [
+            removeNote,
+            childName == null
+                ? trArgs(
+                    'May {days} araw na natapos dito. '
+                        'Mababawasan ng {stars} ang bituin ng bata.',
+                    'Finished days: {days}. This also takes back {stars} of '
+                        'the stars the child earned.',
+                    {'days': history.days, 'stars': history.stars},
+                  )
+                : trArgs(
+                    'May {days} araw na natapos dito. '
+                        'Mababawasan ng {stars} ang bituin ni {name}.',
+                    'Finished days: {days}. This also takes back {stars} of '
+                        'the stars {name} earned.',
+                    {
+                      'days': history.days,
+                      'stars': history.stars,
+                      'name': childName,
+                    },
+                  ),
+            tr(
+              'Kung ayaw mong mabawasan, itago na lang ito.',
+              'If you do not want that, just hide it instead.',
+            ),
+          ].join('\n\n');
 
     final action = await showDialog<String>(
       context: context,
@@ -207,18 +240,7 @@ class _VisualScheduleScreenState extends State<VisualScheduleScreen>
           style: const TextStyle(fontSize: 17, fontFamily: 'Nunito'),
         ),
         content: Text(
-          tr(
-            'Aalisin sa iskedyul ang "${task.title}".'
-                '${history.days == 0 ? '' : '\n\nMay ${history.days} araw na natapos '
-                          'dito. Mababawasan ng ${history.stars} ang bituin '
-                          '${childName == null ? 'ng bata' : 'ni $childName'}.'
-                          '\n\nKung ayaw mong mabawasan, itago na lang ito.'}',
-            'This will remove "${task.title}" from the schedule.'
-                '${history.days == 0 ? '' : '\n\nFinished days: ${history.days}. This '
-                          'also takes back ${history.stars} of the stars '
-                          '${childName ?? 'the child'} earned.'
-                          '\n\nIf you do not want that, just hide it instead.'}',
-          ),
+          deleteMessage,
           style: const TextStyle(fontSize: 14, fontFamily: 'Nunito'),
         ),
         actions: [
@@ -580,9 +602,10 @@ class _VisualScheduleScreenState extends State<VisualScheduleScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr(
-                    'Tinitingnan mo ang ${DateFormatter.longDate(_selectedDate)}',
-                    'You are looking at ${DateFormatter.longDate(_selectedDate)}',
+                  trArgs(
+                    'Tinitingnan mo ang {date}',
+                    'You are looking at {date}',
+                    {'date': DateFormatter.longDate(_selectedDate)},
                   ),
                   style: const TextStyle(
                     fontSize: 13,
@@ -592,9 +615,10 @@ class _VisualScheduleScreenState extends State<VisualScheduleScreen>
                   ),
                 ),
                 Text(
-                  tr(
-                    '$doneCount sa $totalCount ang natapos noon.',
-                    '$doneCount of $totalCount were finished then.',
+                  trArgs(
+                    '{done} sa {total} ang natapos noon.',
+                    '{done} of {total} were finished then.',
+                    {'done': doneCount, 'total': totalCount},
                   ),
                   style: const TextStyle(
                     fontSize: 12,
@@ -629,9 +653,10 @@ class _VisualScheduleScreenState extends State<VisualScheduleScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          tr(
-            '$doneCount sa $totalCount na gawain ang tapos ngayong araw',
-            '$doneCount of $totalCount tasks are done today',
+          trArgs(
+            '{done} sa {total} na gawain ang tapos ngayong araw',
+            '{done} of {total} tasks are done today',
+            {'done': doneCount, 'total': totalCount},
           ),
           style: const TextStyle(
             fontSize: 13,

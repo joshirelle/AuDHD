@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kiko_app/core/constants/behavior_constants.dart';
+import 'package:kiko_app/core/i18n/language_controller.dart';
 
 void main() {
+  setUp(() => LanguageController.notifier.value = AppLanguage.filipino);
+
   final allOptions = [
     ...BehaviorConstants.antecedentOptions,
     ...BehaviorConstants.behaviorOptions,

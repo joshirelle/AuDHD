@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import '../../data/models/adhd_question.dart';
+import '../i18n/language_controller.dart';
 
 /// Iisang batayan ng Vanderbilt scoring para hindi magkaiba ang app at ang PDF.
 class VanderbiltScoring {
@@ -8,6 +9,14 @@ class VanderbiltScoring {
 
   static const String categoryInattention = 'Inattention';
   static const String categoryHyperactivity = 'Hyperactivity';
+
+  /// Pangalan ng subscale na ipinapakita. Susi lang ang [category]; huwag
+  /// itong isalin bago ikumpara.
+  static String categoryLabel(String category) => switch (category) {
+    categoryInattention => tr('Kawalan ng Atensyon', 'Inattention'),
+    categoryHyperactivity => tr('Sobrang Likot', 'Hyperactivity'),
+    _ => category,
+  };
 
   /// Sa Vanderbilt, ang "Madalas" (2) o "Palagi" (3) lang ang binibilang na sintomas.
   static const int symptomThreshold = 2;

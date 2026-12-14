@@ -53,11 +53,12 @@ class _ThankYouDialog extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            tr(
-              '${ThankYouSheet.testerCount}+ na tayo sa community, '
+            trArgs(
+              '{count}+ na tayo sa community, '
                   'maraming salamat po!',
-              '${ThankYouSheet.testerCount}+ of us in the community now. '
+              '{count}+ of us in the community now. '
                   'Thank you so much!',
+              {'count': ThankYouSheet.testerCount},
             ),
             style: const TextStyle(
               fontSize: 17,

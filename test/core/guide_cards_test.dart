@@ -1,10 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiko_app/core/i18n/language_controller.dart';
 import 'package:kiko_app/core/models/guide_card.dart';
 import 'package:kiko_app/modules/knowledge/data/guide_cards.dart';
 
 /// Ang `id` ang susi ng bookmark at ng tsek sa Hive. Ang dalawang card na
 /// magkapareho ng `id` ay tahimik na maghahati ng iisang tsek.
 void main() {
+  setUp(() => LanguageController.notifier.value = AppLanguage.filipino);
+
   test('walang magkaparehong id', () {
     final ids = GuideCards.all.map((card) => card.id).toList();
 
@@ -31,9 +34,12 @@ void main() {
     }
   });
 
-  test('ibinabalik ng inCategory ang lahat kapag walang piniling kategorya', () {
-    expect(GuideCards.inCategory(null).length, GuideCards.all.length);
-  });
+  test(
+    'ibinabalik ng inCategory ang lahat kapag walang piniling kategorya',
+    () {
+      expect(GuideCards.inCategory(null).length, GuideCards.all.length);
+    },
+  );
 
   test('nahahanap ang card sa id', () {
     expect(GuideCards.byId('ingay')?.title, 'Malakas na Ingay');

@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/i18n/language_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/mchat_question.dart';
+import '../widgets/official_question_text.dart';
 import '../widgets/screening_category.dart';
 import '../widgets/screening_question_view.dart';
 import 'mchat_result_screen.dart';
@@ -76,27 +78,35 @@ class _MChatScreeningScreenState extends State<MChatScreeningScreen> {
 
     final currentQ = _questions[_currentIndex];
     final selected = _userAnswers[currentQ.id];
+    final text = OfficialQuestionText.choose(
+      tagalog: currentQ.textTagalog,
+      english: currentQ.textEnglish,
+      exampleTagalog: currentQ.example,
+    );
 
     return ScreeningQuestionView(
       currentIndex: _currentIndex,
       totalCount: _questions.length,
-      tagLabel: 'TANONG #${currentQ.questionNumber}',
+      tagLabel: trArgs('TANONG #{number}', 'QUESTION #{number}', {
+        'number': currentQ.questionNumber,
+      }),
       category: ScreeningCategory.forMChat(currentQ.category),
-      questionText: currentQ.textTagalog,
-      questionEnglish: currentQ.textEnglish,
-      example: currentQ.example,
+      questionText: text.question,
+      questionEnglish: text.secondary,
+      example: text.example,
+      note: text.note,
       onBack: _goBack,
       choices: [
         // Yes/No ang M-CHAT-R; hindi lahat ng tanong ay tungkol sa ginagawa ng bata.
         ScreeningChoice(
-          label: 'OO',
+          label: tr('OO', 'YES'),
           color: AppColors.mintGreen,
           textColor: AppColors.mintInk,
           isSelected: selected == true,
           onPressed: () => _answerQuestion(true),
         ),
         ScreeningChoice(
-          label: 'HINDI',
+          label: tr('HINDI', 'NO'),
           color: AppColors.coralPeach,
           textColor: AppColors.coralInk,
           isSelected: selected == false,

@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiko_app/core/i18n/language_controller.dart';
 import 'package:kiko_app/core/utils/date_formatter.dart';
 
 void main() {
+  setUp(() => LanguageController.notifier.value = AppLanguage.filipino);
+
   group('timeGreeting', () {
     test('umaga starts at 5 and ends before 12', () {
       expect(

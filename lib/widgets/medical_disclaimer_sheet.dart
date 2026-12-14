@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../core/i18n/language_controller.dart';
 import '../core/theme/app_theme.dart';
 import '../data/services/hive_service.dart';
+import '../l10n/generated/app_localizations.dart';
 
 /// Paalalang pangkalusugan mula sa payo ng mga propesyonal sa kalusugan.
 ///
@@ -15,39 +15,11 @@ class MedicalDisclaimerSheet {
   /// seen key.
   static const String seenKey = 'has_seen_medical_v6';
 
-  static String get title =>
-      tr('Mahalagang Paalala sa Kalusugan', 'An Important Health Note');
+  static String title(BuildContext context) =>
+      AppLocalizations.of(context)!.disclaimerTitle;
 
-  /// Ang buong mensahe sa isang sulyap, para sa hindi magbabasa ng talata.
-  static String get headline => tr(
-    'Hindi ito pamalit sa diagnosis.',
-    'This is not a replacement for a diagnosis.',
-  );
-
-  static String get body => tr(
-    'Ang AuDHD app ay gabay sa pagsuporta sa tahanan at HINDI pamalit sa '
-        'opisyal na diagnosis ng Developmental Pediatrician. Maaaring may '
-        'palatandaang katulad nito ang isang bata nang hindi naman iyon ang '
-        'kondisyon niya — o walang kondisyon man lang. Kumonsulta sa '
-        'propesyonal para sa tamang pagsusuri.',
-    'The AuDHD app is a guide for support at home and is NOT a replacement for '
-        'a formal diagnosis by a Developmental Pediatrician. A child can show '
-        'signs like these without having that condition — or without having any '
-        'condition at all. Please consult a professional for a proper '
-        'assessment.',
-  );
-
-  /// Binasa ng isang nurse ang pangalang AuDHD bilang "autism AT ADHD". Kung
-  /// ganoon ang naintindihan niya, ganoon din ang magulang.
-  static String get scope => tr(
-    'Para ito sa sinumang magulang na may anak na may natatanging '
-        'pangangailangan — autism, ADHD, speech delay, o wala pang sagot sa '
-        'ngayon.',
-    'This is for any parent raising a child with special needs — autism, ADHD, '
-        'speech delay, or no answer yet.',
-  );
-
-  static String get acknowledgeLabel => tr('Naiintindihan Ko', 'I Understand');
+  static String acknowledgeLabel(BuildContext context) =>
+      AppLocalizations.of(context)!.disclaimerAcknowledge;
 
   static bool get hasAcknowledged => HiveService.hasSeen(seenKey);
 
@@ -73,60 +45,63 @@ class MedicalDisclaimerSheet {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) => Container(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(sheetContext).size.height * 0.85,
-        ),
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 12),
-            Container(
-              width: 44,
-              height: 5,
-              decoration: BoxDecoration(
-                color: AppColors.divider,
-                borderRadius: BorderRadius.circular(3),
+      builder: (sheetContext) {
+        final l10n = AppLocalizations.of(sheetContext)!;
+        return Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(sheetContext).size.height * 0.85,
+          ),
+          decoration: const BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 12),
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: AppColors.divider,
+                  borderRadius: BorderRadius.circular(3),
+                ),
               ),
-            ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: const MedicalDisclaimerBody(),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                  child: const MedicalDisclaimerBody(),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(sheetContext),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.logoGreen,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.button),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(sheetContext),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.logoGreen,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.button),
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    acknowledgeLabel,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                      color: AppColors.surface,
-                      fontFamily: 'Nunito',
+                    child: Text(
+                      l10n.disclaimerAcknowledge,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                        color: AppColors.surface,
+                        fontFamily: 'Nunito',
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -143,6 +118,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       // Para masundan ng solidong banda ang kurba ng kard.
       clipBehavior: Clip.antiAlias,
@@ -154,7 +130,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildBanner(),
+          _buildBanner(l10n),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
             child: Column(
@@ -162,7 +138,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  MedicalDisclaimerSheet.headline,
+                  l10n.disclaimerHeadline,
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -175,7 +151,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
                 const Divider(height: 1, color: AppColors.divider),
                 const SizedBox(height: 14),
                 Text(
-                  MedicalDisclaimerSheet.body,
+                  l10n.disclaimerBody,
                   style: const TextStyle(
                     fontSize: 14.5,
                     height: 1.55,
@@ -184,7 +160,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _buildScope(),
+                _buildScope(l10n),
               ],
             ),
           ),
@@ -193,7 +169,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
     );
   }
 
-  Widget _buildBanner() {
+  Widget _buildBanner(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       color: AppColors.warning,
@@ -208,7 +184,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              MedicalDisclaimerSheet.title.toUpperCase(),
+              l10n.disclaimerTitle.toUpperCase(),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
@@ -223,7 +199,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
     );
   }
 
-  Widget _buildScope() {
+  Widget _buildScope(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -242,7 +218,7 @@ class MedicalDisclaimerBody extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              MedicalDisclaimerSheet.scope,
+              l10n.disclaimerScope,
               style: const TextStyle(
                 fontSize: 12.5,
                 height: 1.45,

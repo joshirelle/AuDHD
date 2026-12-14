@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiko_app/core/i18n/language_controller.dart';
 import 'package:kiko_app/core/utils/age_formatter.dart';
 
 void main() {
+  setUp(() => LanguageController.notifier.value = AppLanguage.filipino);
+
   group('monthsBetween', () {
     test('counts whole months only', () {
       final birth = DateTime(2024, 1, 15);

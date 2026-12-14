@@ -81,7 +81,7 @@ class PdfReportTheme {
               ),
             ),
             pw.Text(
-              tr('Petsa: $dateText', 'Date: $dateText'),
+              trArgs('Petsa: {date}', 'Date: {date}', {'date': dateText}),
               style: const pw.TextStyle(fontSize: 11),
             ),
           ],

@@ -473,10 +473,9 @@ class _DirectoryShellWidgetState extends State<DirectoryShellWidget> {
           if (center.verifiedOn != null) ...[
             const SizedBox(height: 8),
             Text(
-              tr(
-                'Huling nakumpirma: ${DateFormatter.monthYear(center.verifiedOn!)}',
-                'Last confirmed: ${DateFormatter.monthYear(center.verifiedOn!)}',
-              ),
+              trArgs('Huling nakumpirma: {date}', 'Last confirmed: {date}', {
+                'date': DateFormatter.monthYear(center.verifiedOn!),
+              }),
               style: const TextStyle(
                 fontSize: 10,
                 fontStyle: FontStyle.italic,

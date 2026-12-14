@@ -132,13 +132,13 @@ class _DeveloperFeedbackCardState extends State<DeveloperFeedbackCard> {
           style: style,
         ),
         const SizedBox(height: 3),
-        const Text.rich(
+        Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: 'Developed with '),
+              TextSpan(text: tr('Ginawa nang may ', 'Developed with ')),
               // WidgetSpan sa halip na Row: sumasabay ang icon sa linya ng
               // teksto kaya hindi nasisira ang pagkaka-center kapag bumalot.
-              WidgetSpan(
+              const WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
                 child: Icon(
                   Icons.favorite_rounded,
@@ -146,7 +146,11 @@ class _DeveloperFeedbackCardState extends State<DeveloperFeedbackCard> {
                   color: AppColors.danger,
                 ),
               ),
-              TextSpan(text: ' by Josh-Irelle C. Budano'),
+              TextSpan(
+                text: trArgs(' ni {name}', ' by {name}', {
+                  'name': 'Josh-Irelle C. Budano',
+                }),
+              ),
             ],
           ),
           textAlign: TextAlign.center,

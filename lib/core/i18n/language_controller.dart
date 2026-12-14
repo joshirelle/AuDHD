@@ -1,58 +1,126 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../data/services/hive_service.dart';
+import 'country_languages.dart';
+import 'translation_catalog.dart';
 
+/// Every language the app can show. [code] is what is stored in Hive and the
+/// name of the language's catalog in `assets/i18n/`; [nativeName] is how the
+/// language is listed in Settings, written in that language.
 enum AppLanguage {
-  filipino('fil'),
-  english('eng');
+  english('en', Locale('en'), 'English'),
+  filipino('fil', Locale('fil'), 'Filipino'),
+  spanish('es', Locale('es'), 'Español'),
+  arabic('ar', Locale('ar'), 'العربية'),
+  chinese('zh', Locale('zh'), '中文（简体）'),
+  hindi('hi', Locale('hi'), 'हिन्दी'),
+  portuguese('pt', Locale('pt'), 'Português'),
+  french('fr', Locale('fr'), 'Français'),
+  indonesian('id', Locale('id'), 'Bahasa Indonesia'),
+  russian('ru', Locale('ru'), 'Русский'),
+  japanese('ja', Locale('ja'), '日本語'),
+  dari('prs', Locale('fa', 'AF'), 'دری');
 
-  const AppLanguage(this.code);
+  const AppLanguage(this.code, this.locale, this.nativeName);
 
   final String code;
+  final Locale locale;
+  final String nativeName;
+
+  /// Filipino and English are written next to each other in the code; every
+  /// other language comes from its catalog.
+  bool get usesCatalog => this != english && this != filipino;
+
+  /// Locale name for `package:intl` date formatting.
+  String get intlLocale => locale.languageCode;
+
+  static AppLanguage? fromCode(Object? code) {
+    for (final language in values) {
+      if (language.code == code) return language;
+    }
+    return null;
+  }
 }
 
-/// Piniling wika ng magulang.
-///
-/// May magulang na nagsabing Ingles lang ang naiintindihan ng anak nila, kaya
-/// hindi ito kagustuhan lang sa hitsura — nakadepende rito kung magagamit ba
-/// ng bata ang app.
+/// Wika ng app. Itinatakda ito ng piniling bansa (ang mother tongue doon),
+/// at maaaring palitan ng magulang sa Settings.
 class LanguageController {
-  static const String _key = 'selected_language';
+  static const String _countryKey = 'selected_country';
+
+  /// Separate from the old `selected_language` key, which older versions
+  /// stored and which must not override the country any more.
+  static const String _overrideKey = 'app_language';
 
   static final ValueNotifier<AppLanguage> notifier = ValueNotifier(_read());
 
   static AppLanguage get current => notifier.value;
-  static bool get isEnglish => notifier.value == AppLanguage.english;
+  static bool get isFilipino => current == AppLanguage.filipino;
 
   static AppLanguage _read() {
-    // Hindi dapat bumagsak ang app kung hindi pa bukas ang Hive, halimbawa
-    // sa widget test — Filipino ang bumabagsak na sagot.
-    Object? saved;
     try {
-      saved = HiveService.getPrefsBox().get(_key);
+      final prefs = HiveService.getPrefsBox();
+      final chosen = AppLanguage.fromCode(prefs.get(_overrideKey));
+      if (chosen != null) return chosen;
+      final country = prefs.get(_countryKey);
+      return CountryLanguages.defaultFor(country is String ? country : null);
     } catch (_) {
-      return AppLanguage.filipino;
+      return AppLanguage.english;
     }
-    for (final lang in AppLanguage.values) {
-      if (lang.code == saved) return lang;
-    }
-    return AppLanguage.filipino;
   }
 
-  static Future<void> set(AppLanguage lang) async {
-    if (lang == notifier.value) return;
-    await HiveService.getPrefsBox().put(_key, lang.code);
-    notifier.value = lang;
+  /// Loads the stored language's catalog. Call once before `runApp`.
+  static Future<void> init() => _apply(_read());
+
+  /// A newly chosen country resets the language to that country's default.
+  static Future<void> setFromCountry(String? countryCode) async {
+    await HiveService.getPrefsBox().delete(_overrideKey);
+    await _apply(CountryLanguages.defaultFor(countryCode));
+  }
+
+  /// The parent picked a language other than the country's default.
+  static Future<void> choose(AppLanguage language) async {
+    await HiveService.getPrefsBox().put(_overrideKey, language.code);
+    await _apply(language);
   }
 
   /// Kailangan matapos ang pagbalik ng datos: nasa Hive na ang bagong wika
   /// pero luma pa ang hawak sa memorya.
-  static void refreshFromStorage() => notifier.value = _read();
+  static Future<void> refreshFromStorage() => _apply(_read());
+
+  static Future<void> _apply(AppLanguage language) async {
+    if (language.usesCatalog) {
+      await TranslationCatalog.load(language.code);
+    } else {
+      TranslationCatalog.clear();
+    }
+    notifier.value = language;
+  }
 }
 
 /// Pumipili ng teksto ayon sa wika.
 ///
-/// Magkasama ang dalawang salin sa mismong pinaggagamitan para walang susing
-/// maiiwang walang kapares, at para makita agad sa diff kung alin ang naisalin
-/// na. Ang hindi pa nadadaanang screen ay nananatiling Filipino.
-String tr(String fil, String eng) => LanguageController.isEnglish ? eng : fil;
+/// Magkasama ang Filipino at English sa mismong pinaggagamitan. Ang ibang
+/// wika ay hinahanap sa catalog gamit ang English bilang susi, kaya hindi
+/// dapat may `$variable` sa loob ng teksto — gamitin ang [trArgs] para doon.
+/// English ang lumalabas habang wala pang salin.
+String tr(String fil, String eng) => switch (LanguageController.current) {
+  AppLanguage.filipino => fil,
+  AppLanguage.english => eng,
+  _ => TranslationCatalog.lookup(eng),
+};
+
+/// [tr] para sa tekstong may halagang ipinapasok, gamit ang `{pangalan}`:
+/// `trArgs('{n} ulit', '{n} times', {'n': count})`.
+String trArgs(String fil, String eng, Map<String, Object?> args) {
+  var text = tr(fil, eng);
+  args.forEach((name, value) => text = text.replaceAll('{$name}', '$value'));
+  return text;
+}
+
+/// [tr] para sa listahan, gaya ng mga hakbang ng isang gawain.
+List<String> trList(List<String> fil, List<String> eng) =>
+    switch (LanguageController.current) {
+      AppLanguage.filipino => fil,
+      AppLanguage.english => eng,
+      _ => [for (final item in eng) TranslationCatalog.lookup(item)],
+    };

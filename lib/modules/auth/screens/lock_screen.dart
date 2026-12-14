@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class LockScreen extends StatefulWidget {
   final VoidCallback onUnlocked;
@@ -115,7 +116,10 @@ class _LockScreenState extends State<LockScreen> {
 
     if (_enteredPin != _firstPin) {
       setState(() {
-        _errorMessage = 'Hindi magkatugma ang PIN. Ulitin muli.';
+        _errorMessage = tr(
+          'Hindi magkatugma ang PIN. Ulitin muli.',
+          'The PINs do not match. Please try again.',
+        );
         _enteredPin = '';
         _firstPin = '';
         _isConfirming = false;
@@ -138,14 +142,19 @@ class _LockScreenState extends State<LockScreen> {
 
     setState(() {
       _enteredPin = '';
-      _errorMessage = 'Maling PIN. Subukang muli.';
+      _errorMessage = tr(
+        'Maling PIN. Subukang muli.',
+        'Wrong PIN. Please try again.',
+      );
     });
     await _refreshCooldown();
   }
 
   String get _title {
-    if (!widget.isCreatingPin) return 'Ipasok ang PIN';
-    return _isConfirming ? 'I-confirm ang Bagong PIN' : 'Gumawa ng 4-Digit PIN';
+    if (!widget.isCreatingPin) return tr('Ipasok ang PIN', 'Enter your PIN');
+    return _isConfirming
+        ? tr('I-confirm ang Bagong PIN', 'Confirm your new PIN')
+        : tr('Gumawa ng 4-Digit PIN', 'Create a 4-digit PIN');
   }
 
   @override
@@ -199,7 +208,10 @@ class _LockScreenState extends State<LockScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Upang mapanatiling ligtas ang datos ng bata',
+          tr(
+            'Upang mapanatiling ligtas ang datos ng bata',
+            'To keep your child\'s data safe',
+          ),
           style: TextStyle(
             fontSize: 12,
             color: AppColors.textMuted,
@@ -225,7 +237,11 @@ class _LockScreenState extends State<LockScreen> {
         if (cooldown != null) ...[
           const SizedBox(height: 16),
           Text(
-            'Masyadong maraming maling subok. Maghintay ng ${cooldown.inSeconds + 1}s.',
+            trArgs(
+              'Masyadong maraming maling subok. Maghintay ng {seconds}s.',
+              'Too many wrong tries. Please wait {seconds}s.',
+              {'seconds': cooldown.inSeconds + 1},
+            ),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 12,

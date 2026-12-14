@@ -3,6 +3,7 @@ import '../../../core/services/auth_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../widgets/kiko_card.dart';
 import 'lock_screen.dart';
+import '../../../core/i18n/language_controller.dart';
 
 class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
@@ -49,7 +50,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
     if (await _runLockScreen(isCreatingPin: true)) {
       if (!mounted) return;
       setState(() {});
-      _notify('Naitakda na ang PIN.');
+      _notify(tr('Naitakda na ang PIN.', 'Your PIN has been set.'));
     }
   }
 
@@ -59,7 +60,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
     await AuthService.clearPin();
     if (!mounted) return;
     setState(() {});
-    _notify('Inalis na ang PIN.');
+    _notify(tr('Inalis na ang PIN.', 'Your PIN has been removed.'));
   }
 
   void _notify(String message) {
@@ -74,7 +75,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Seguridad'),
+        title: Text(tr('Seguridad', 'Security')),
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textDark,
         elevation: 0,
@@ -102,7 +103,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isPinSet ? 'Naka-lock ang app' : 'Bukas ang app',
+                        isPinSet
+                            ? tr('Naka-lock ang app', 'The app is locked')
+                            : tr('Bukas ang app', 'The app is unlocked'),
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -113,8 +116,14 @@ class _SecurityScreenState extends State<SecurityScreen> {
                       const SizedBox(height: 4),
                       Text(
                         isPinSet
-                            ? 'Hihingi ng PIN tuwing bubuksan o babalikan ang app.'
-                            : 'Walang PIN. Sinumang makakuha ng telepono ay makakabasa ng datos ng bata.',
+                            ? tr(
+                                'Hihingi ng PIN tuwing bubuksan o babalikan ang app.',
+                                'The app will ask for your PIN every time it is opened or returned to.',
+                              )
+                            : tr(
+                                'Walang PIN. Sinumang makakuha ng telepono ay makakabasa ng datos ng bata.',
+                                'No PIN yet. Anyone who picks up this phone can read your child\'s data.',
+                              ),
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.textDark,
@@ -142,7 +151,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
             onPressed: _setOrChangePin,
             icon: const Icon(Icons.pin_rounded, color: AppColors.surface),
             label: Text(
-              isPinSet ? 'Palitan ang PIN' : 'Gumawa ng PIN',
+              isPinSet
+                  ? tr('Palitan ang PIN', 'Change PIN')
+                  : tr('Gumawa ng PIN', 'Create a PIN'),
               style: const TextStyle(
                 color: AppColors.surface,
                 fontWeight: FontWeight.bold,
@@ -164,9 +175,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   : null,
               activeThumbColor: AppColors.logoGreen,
               contentPadding: EdgeInsets.zero,
-              title: const Text(
-                'Gamitin ang fingerprint',
-                style: TextStyle(
+              title: Text(
+                tr('Gamitin ang fingerprint', 'Use fingerprint'),
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
@@ -175,8 +186,14 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ),
               subtitle: Text(
                 _biometricAvailable
-                    ? 'Ang PIN pa rin ang pamalit kapag nabigo ito.'
-                    : 'Walang naka-set up na biometrics sa device na ito.',
+                    ? tr(
+                        'Ang PIN pa rin ang pamalit kapag nabigo ito.',
+                        'Your PIN still works if this fails.',
+                      )
+                    : tr(
+                        'Walang naka-set up na biometrics sa device na ito.',
+                        'No biometrics are set up on this device.',
+                      ),
                 style: TextStyle(
                   fontSize: 12,
                   color: AppColors.textMuted,
@@ -191,9 +208,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 Icons.lock_open_rounded,
                 color: AppColors.danger,
               ),
-              label: const Text(
-                'Alisin ang PIN',
-                style: TextStyle(
+              label: Text(
+                tr('Alisin ang PIN', 'Remove PIN'),
+                style: const TextStyle(
                   color: AppColors.danger,
                   fontWeight: FontWeight.bold,
                   fontFamily: 'Nunito',

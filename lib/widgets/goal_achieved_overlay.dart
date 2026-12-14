@@ -112,9 +112,10 @@ class _GoalAchievedOverlayState extends State<GoalAchievedOverlay>
           Text(
             widget.rewards.length == 1
                 ? tr('May nabuksang pabuya.', 'A reward is unlocked.')
-                : tr(
-                    'May ${widget.rewards.length} nabuksang pabuya.',
-                    '${widget.rewards.length} rewards are unlocked.',
+                : trArgs(
+                    'May {count} nabuksang pabuya.',
+                    '{count} rewards are unlocked.',
+                    {'count': widget.rewards.length},
                   ),
             textAlign: TextAlign.center,
             style: const TextStyle(

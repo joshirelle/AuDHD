@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../i18n/language_controller.dart';
 
 /// Ingles ang naka-imbak sa Hive, ang nasa ulat ng doktor, at ang binabasa ng
@@ -56,6 +58,14 @@ class SensoryLabels {
     'Sensory Avoiding (Hyper-sensitive / Sensitive)':
         'Avoiding - easily overwhelmed by the surroundings',
   };
+
+  /// Every label, so tests can check that each one has a translation.
+  @visibleForTesting
+  static List<String> get allLabels => [
+    for (final key in _domains.keys) domain(key),
+    for (final key in _statuses.keys) status(key),
+    for (final key in _profiles.keys) profile(key),
+  ];
 
   static String domain(String key) =>
       tr(_domains[key] ?? key, _domainsEnglish[key] ?? key);

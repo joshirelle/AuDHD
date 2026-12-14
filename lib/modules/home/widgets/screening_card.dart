@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../widgets/kiko_card.dart';
 import '../../screening/screens/screening_home_screen.dart';
+import '../../../core/i18n/language_controller.dart';
 
 /// Idinisenyo para sa kalahating hanay ng grid sa home, katabi ng milestones card.
 class ScreeningCard extends StatelessWidget {
@@ -34,9 +35,9 @@ class ScreeningCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'PAGSUSURI\n(SCREENING)',
-            style: TextStyle(
+          Text(
+            tr('PAGSUSURI\n(SCREENING)', 'SCREENING'),
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: AppColors.textDark,
@@ -45,9 +46,12 @@ class ScreeningCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Alamin ang developmental milestone ng bata.',
-            style: TextStyle(
+          Text(
+            tr(
+              'Alamin ang developmental milestone ng bata.',
+              'Learn about your child\'s developmental milestones.',
+            ),
+            style: const TextStyle(
               fontSize: 11,
               color: AppColors.textDark,
               fontFamily: 'Nunito',

@@ -216,10 +216,9 @@ class _HomeActivitiesScreenState extends State<HomeActivitiesScreen> {
 
     return [
       _buildSplitHeader(
-        tr(
-          'PARA KAY ${child.displayName.toUpperCase()}',
-          'FOR ${child.displayName.toUpperCase()}',
-        ),
+        trArgs('PARA KAY {name}', 'FOR {name}', {
+          'name': child.displayName.toUpperCase(),
+        }),
         note: tr(
           'Nakabatay sa mga tag sa profile niya. Nakikita mo pa rin ang lahat '
               'sa ibaba.',
@@ -505,16 +504,21 @@ class _HomeActivitiesScreenState extends State<HomeActivitiesScreen> {
 
     if (remaining.isEmpty) return tr('Tapos na', 'Done');
     final left = _formatMinutes(_totalMinutes(remaining));
-    return tr('$left pa', '$left left');
+    return trArgs('{time} pa', '{time} left', {'time': left});
   }
 
   String _formatMinutes(int minutes) {
-    if (minutes < 60) return tr('$minutes minuto', '$minutes min');
+    if (minutes < 60) {
+      return trArgs('{count} minuto', '{count} min', {'count': minutes});
+    }
 
     final hours = minutes ~/ 60;
     final rest = minutes % 60;
     return rest == 0
-        ? tr('$hours oras', '$hours hr')
-        : tr('$hours oras $rest min', '$hours hr $rest min');
+        ? trArgs('{count} oras', '{count} hr', {'count': hours})
+        : trArgs('{hours} oras {minutes} min', '{hours} hr {minutes} min', {
+            'hours': hours,
+            'minutes': rest,
+          });
   }
 }

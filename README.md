@@ -16,6 +16,9 @@ sa bahay at sa pagkukwento sa doktor.
 - Milestone checklist ayon sa edad
 - Mood kada araw at sistema ng bituing pabuya
 - PDF na ulat na dadalhin sa developmental pediatrician
+- 12 wika: English, Filipino, Spanish, Arabic, Chinese, Hindi, Portuguese, French, Indonesian, Russian, Japanese at Dari. English ang default sa bagong install. Pagkatapos ng onboarding, buksan ang Settings sa cog katabi ng bituin para pumili ng bansa; awtomatikong itatakda ang wika sa mother tongue ng karamihan doon, at maaari itong palitan sa language dropdown. Tingnan ang [docs/localization.md](docs/localization.md).
+- Searchable ang country dropdown sa Settings
+- Gabay lamang ng DSWD ang ipinapakita kapag Pilipinas ang piniling bansa
 
 ## Privacy
 

@@ -396,9 +396,10 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
       children: [
         Expanded(
           child: Text(
-            tr(
-              'Ginagawa ng karamihan ng mga bata sa ${first.ageLabel}',
-              'What most children do by ${first.ageLabel}',
+            trArgs(
+              'Ginagawa ng karamihan ng mga bata sa {age}',
+              'What most children do by {age}',
+              {'age': first.ageLabel},
             ),
             style: const TextStyle(
               fontSize: 12,
@@ -561,9 +562,10 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            tr(
-              '$achieved sa $total na Milestones ang Naabot',
-              '$achieved of $total Milestones Reached',
+            trArgs(
+              '{achieved} sa {total} na Milestones ang Naabot',
+              '{achieved} of {total} Milestones Reached',
+              {'achieved': achieved, 'total': total},
             ),
             style: const TextStyle(
               fontSize: 15,
@@ -680,10 +682,9 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
                 if (achievedDate != null) ...[
                   const SizedBox(height: 8),
                   Text(
-                    tr(
-                      'Naabot noong ${DateFormatter.longDate(achievedDate)}',
-                      'Reached on ${DateFormatter.longDate(achievedDate)}',
-                    ),
+                    trArgs('Naabot noong {date}', 'Reached on {date}', {
+                      'date': DateFormatter.longDate(achievedDate),
+                    }),
                     style: const TextStyle(
                       fontSize: 11,
                       color: _achievedGreen,

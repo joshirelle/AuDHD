@@ -34,10 +34,10 @@ class ScreeningPdfSections {
     return [
       PdfReportTheme.sectionTitle(
         title,
-        subtitle: tr(
-          'Pinakahuling resulta noong '
-              '${PdfReportTheme.formatDate(result.date)}.',
-          'Latest result on ${PdfReportTheme.formatDate(result.date)}.',
+        subtitle: trArgs(
+          'Pinakahuling resulta noong {date}.',
+          'Latest result on {date}.',
+          {'date': PdfReportTheme.formatDate(result.date)},
         ),
       ),
       pw.SizedBox(height: 10),
@@ -67,7 +67,7 @@ class ScreeningPdfSections {
                 ),
                 pw.SizedBox(height: 4),
                 pw.Text(
-                  result.riskLevel,
+                  result.riskLabel,
                   style: pw.TextStyle(
                     fontSize: 14,
                     fontWeight: pw.FontWeight.bold,
@@ -77,7 +77,9 @@ class ScreeningPdfSections {
               ],
             ),
             pw.Text(
-              tr('Puntos: ${result.score}', 'Score: ${result.score}'),
+              trArgs('Puntos: {score}', 'Score: {score}', {
+                'score': result.score,
+              }),
               style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
             ),
           ],
@@ -129,27 +131,36 @@ class ScreeningPdfSections {
     final isHighRisk = VanderbiltScoring.isHighRisk(inattention, hyperactivity);
 
     final impression = isHighRisk
-        ? tr(
-            '${result.riskLevel} - umabot sa ${VanderbiltScoring.riskThreshold}+ '
+        ? trArgs(
+            '{level} - umabot sa {threshold}+ '
                 'na sintomas ang isa o parehong subscale.',
-            '${result.riskLevel} - one or both subscales reached '
-                '${VanderbiltScoring.riskThreshold}+ symptoms.',
+            '{level} - one or both subscales reached '
+                '{threshold}+ symptoms.',
+            {
+              'level': result.riskLabel,
+              'threshold': VanderbiltScoring.riskThreshold,
+            },
           )
-        : tr(
-            '${result.riskLevel} - hindi umabot sa ${VanderbiltScoring.riskThreshold} '
+        : trArgs(
+            '{level} - hindi umabot sa {threshold} '
                 'na sintomas ang alinmang subscale.',
-            '${result.riskLevel} - neither subscale reached '
-                '${VanderbiltScoring.riskThreshold} symptoms.',
+            '{level} - neither subscale reached '
+                '{threshold} symptoms.',
+            {
+              'level': result.riskLabel,
+              'threshold': VanderbiltScoring.riskThreshold,
+            },
           );
 
     return [
       PdfReportTheme.sectionTitle(
         title,
-        subtitle: tr(
-          'Pinakahuling resulta noong ${PdfReportTheme.formatDate(result.date)}. '
+        subtitle: trArgs(
+          'Pinakahuling resulta noong {date}. '
               'Binibilang lamang ang "Madalas" at "Palagi" bilang sintomas.',
-          'Latest result on ${PdfReportTheme.formatDate(result.date)}. '
-              'Only "Often" and "Always" are counted as symptoms.',
+          'Latest result on {date}. '
+              'Only "Often" and "Very Often" are counted as symptoms.',
+          {'date': PdfReportTheme.formatDate(result.date)},
         ),
       ),
       pw.SizedBox(height: 10),
@@ -171,14 +182,16 @@ class ScreeningPdfSections {
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 pw.Text(
-                  'Inattention: $inattention / $inattentionTotal',
+                  '${VanderbiltScoring.categoryLabel(VanderbiltScoring.categoryInattention)}: '
+                  '$inattention / $inattentionTotal',
                   style: pw.TextStyle(
                     fontSize: 12,
                     fontWeight: pw.FontWeight.bold,
                   ),
                 ),
                 pw.Text(
-                  'Hyperactivity: $hyperactivity / $hyperactivityTotal',
+                  '${VanderbiltScoring.categoryLabel(VanderbiltScoring.categoryHyperactivity)}: '
+                  '$hyperactivity / $hyperactivityTotal',
                   style: pw.TextStyle(
                     fontSize: 12,
                     fontWeight: pw.FontWeight.bold,
@@ -188,7 +201,9 @@ class ScreeningPdfSections {
             ),
             pw.SizedBox(height: 10),
             pw.Text(
-              tr('Impresyon: $impression', 'Impression: $impression'),
+              trArgs('Impresyon: {impression}', 'Impression: {impression}', {
+                'impression': impression,
+              }),
               style: pw.TextStyle(
                 fontSize: 11,
                 fontWeight: pw.FontWeight.bold,

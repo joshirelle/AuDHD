@@ -5,7 +5,7 @@ title: Patakaran sa Privacy
 
 # Patakaran sa Privacy — AuDHD
 
-**Huling na-update:** Agosto 17, 2026
+**Huling na-update:** Disyembre 14, 2026
 **Developer:** Josh-Irelle C. Budano
 
 ---
@@ -33,10 +33,22 @@ folder ng telepono:
 | Tala ng ugali | Insidente, tagal, tindi, at trigger |
 | Sensory profile | Sagot sa checklist at rekomendasyon |
 | Damdamin at gawain | Mood kada araw, iskedyul, milestones, bituin |
+| Mga kagustuhan sa app | Piniling wika at bansa/rehiyon |
 | PIN (naka-hash) | Hindi nakatago ang mismong PIN |
 
 Ang datos na ito ay **hindi kailanman umaalis sa telepono** maliban kung ikaw
 mismo ang magpapadala nito (tingnan ang susunod na bahagi).
+
+Maaari lamang basahin ng app ang country/region setting ng device para
+mungkahiin ang bansa sa dropdown sa Settings, na mabubuksan sa cog sa Home
+pagkatapos ng onboarding.
+Hindi ito awtomatikong sine-save. Ikaw ang pipili ng bansa mula sa listahan;
+hindi ginagamit ang GPS o ipinapadala ang lokasyon.
+Lumalabas lamang ang gabay ng DSWD kapag pinili mo ang Pilipinas. Kapag
+nagpalit ka ng bansa, itinatakda rin ang wika ng app sa mother tongue ng
+karamihan sa bansang iyon, o English kung wala pa ito sa app. Maaari kang
+pumili ng ibang wika sa Settings. Nasa telepono lamang ang piniling bansa at
+wika. English ang default na wika sa bagong install.
 
 ---
 

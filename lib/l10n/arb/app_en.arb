@@ -1,0 +1,79 @@
+{
+  "@@locale": "en",
+  "settings": "Settings",
+  "languageAndCountry": "Language and country",
+  "countrySetsLanguage": "The country sets the app language to the mother tongue most people speak there. You can choose a different language below.",
+  "appLanguage": "Language",
+  "@appLanguage": {
+    "description": "Label of the language dropdown in Settings."
+  },
+  "country": "Country",
+  "chooseOrSearchCountry": "Choose or search a country",
+  "chooseCountryForGuides": "Choose a country to show guides relevant to you.",
+  "deviceSuggestion": "Device suggestion: {countryName}. Select to confirm.",
+  "@deviceSuggestion": {
+    "description": "A device-region suggestion that the user must confirm.",
+    "placeholders": {
+      "countryName": {
+        "type": "String"
+      }
+    }
+  },
+  "skip": "Skip",
+  "next": "Next",
+  "visitGroup": "Visit the group",
+  "onboardingCommunityMessage": "You are not alone — there is a group of parents going through this too.",
+  "onboardingSupportTitle": "Support at\nHome",
+  "onboardingSupportBody": "For parents who want to guide their child every day, even when a therapy center is far away or costly.",
+  "onboardingSupportOffline": "Everything works without internet",
+  "onboardingSupportExplains": "Every section explains what to do",
+  "onboardingSupportObserve": "A way to observe, not a way to diagnose",
+  "onboardingRoutineTitle": "Schedule and\nFeelings",
+  "onboardingRoutineBody": "Show your child what comes next, and record how they feel today.",
+  "onboardingRoutineVisualSchedule": "A visual schedule for daily routines",
+  "onboardingRoutineCustom": "Add your own routines",
+  "onboardingRoutineFeelings": "16 feelings, one tap away",
+  "onboardingSensoryTitle": "Sensory and\nBehavior",
+  "onboardingSensoryBody": "Find out what sets off a meltdown, and which activities help your child.",
+  "onboardingSensoryProfile": "A sensory profile across 5 senses",
+  "onboardingSensoryActivities": "Home activities with a timer",
+  "onboardingSensoryIncidents": "Incident notes using the ABC model",
+  "onboardingMilestonesTitle": "Milestones\nand Stars",
+  "onboardingMilestonesBody": "Track how your child grows, and turn each win into a real-life reward.",
+  "onboardingMilestonesAreas": "Milestones across 4 areas of development",
+  "onboardingMilestonesStars": "A star for every finished task",
+  "onboardingMilestonesRewards": "You decide the rewards",
+  "onboardingReportsTitle": "Reports and\nPrivacy",
+  "onboardingReportsBody": "One PDF to bring to the consultation — and data that never leaves your phone.",
+  "onboardingReportsComplete": "A complete report for the Developmental Pediatrician",
+  "onboardingReportsOffline": "No account and no internet needed",
+  "onboardingReportsProtection": "Protected by PIN or fingerprint",
+  "disclaimerTitle": "An Important Health Note",
+  "disclaimerHeadline": "This is not a replacement for a diagnosis.",
+  "disclaimerBody": "The AuDHD app is a guide for support at home and is NOT a replacement for a formal diagnosis by a Developmental Pediatrician. A child can show signs like these without having that condition — or without having any condition at all. Please consult a professional for a proper assessment.",
+  "disclaimerScope": "This is for any parent raising a child with special needs — autism, ADHD, speech delay, or no answer yet.",
+  "disclaimerAcknowledge": "I Understand",
+  "homeTourStarsTitle": "Kiko's stars",
+  "homeTourStarsBody": "This goes up with every activity finished and milestone reached. Tap it to see the rewards you have set for your child.",
+  "homeTourQuickLinksTitle": "Three quick buttons",
+  "homeTourQuickLinksBody": "New shows what was added to the app. Group opens the parents' Facebook. Rate opens the Play Store.",
+  "homeTourSectionsTitle": "Five main sections",
+  "homeTourSectionsBody": "Home for the summary, Schedule for your child's day, Play for things to do at home, Milestones for growth, and Profile for details and the PIN.",
+  "homeMoreTools": "More tools",
+  "welcomeBackNamed": "We are here again for {childName}.",
+  "@welcomeBackNamed": {
+    "placeholders": {
+      "childName": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBack": "We are here again for you.",
+  "homeParentTipLabel": "For you today",
+  "homeLogMood": "Log today's mood",
+  "homeTabHome": "Home",
+  "homeTabSchedule": "Schedule",
+  "homeTabPlay": "Play",
+  "homeTabMilestones": "Milestones",
+  "homeTabProfile": "Profile"
+}

@@ -1,0 +1,76 @@
+{
+  "@@locale": "fil",
+  "settings": "Mga Setting",
+  "languageAndCountry": "Wika at bansa",
+  "countrySetsLanguage": "Itinatakda ng bansa ang wika ng app ayon sa mother tongue ng karamihan doon. Maaari kang pumili ng ibang wika sa ibaba.",
+  "appLanguage": "Wika",
+  "country": "Bansa",
+  "chooseOrSearchCountry": "Pumili o maghanap ng bansa",
+  "chooseCountryForGuides": "Pumili para maipakita ang mga gabay na para sa iyong bansa.",
+  "deviceSuggestion": "Mungkahi ng device: {countryName}. Pumili para kumpirmahin.",
+  "@deviceSuggestion": {
+    "description": "Mungkahi ng rehiyon ng device na kailangang kumpirmahin ng user.",
+    "placeholders": {
+      "countryName": {
+        "type": "String"
+      }
+    }
+  },
+  "skip": "Laktawan",
+  "next": "Susunod",
+  "visitGroup": "Tingnan ang grupo",
+  "onboardingCommunityMessage": "Hindi ka nag-iisa — may grupo ng mga magulang na dumaraan din dito.",
+  "onboardingSupportTitle": "Gabay sa\nBahay",
+  "onboardingSupportBody": "Para sa magulang na gustong gabayan ang anak araw-araw, kahit malayo o mahal ang therapy center.",
+  "onboardingSupportOffline": "Buo ang gamit kahit walang internet",
+  "onboardingSupportExplains": "May paliwanag sa bawat bahagi kung ano ang gagawin",
+  "onboardingSupportObserve": "Tulong sa pag-obserba, hindi paraan ng pag-diagnose",
+  "onboardingRoutineTitle": "Iskedyul at\nDamdamin",
+  "onboardingRoutineBody": "Ipaalam sa bata kung ano ang susunod, at itala kung ano ang nararamdaman niya ngayong araw.",
+  "onboardingRoutineVisualSchedule": "Visual schedule ng pang-araw-araw na gawain",
+  "onboardingRoutineCustom": "Magdagdag ka ng sarili mong routine",
+  "onboardingRoutineFeelings": "16 na damdamin, isang tapik lang",
+  "onboardingSensoryTitle": "Sensory at\nUgali",
+  "onboardingSensoryBody": "Alamin kung ano ang nag-uudyok ng meltdown, at kung anong laro ang nakakatulong sa bata.",
+  "onboardingSensoryProfile": "Sensory profile sa 5 uri ng pandama",
+  "onboardingSensoryActivities": "Mga larong pambahay na may timer",
+  "onboardingSensoryIncidents": "Tala ng insidente gamit ang ABC model",
+  "onboardingMilestonesTitle": "Milestones\nat Bituin",
+  "onboardingMilestonesBody": "Subaybayan ang paglaki, at gawing pabuya sa totoong buhay ang bawat tagumpay.",
+  "onboardingMilestonesAreas": "Milestones sa 4 na bahagi ng paglaki",
+  "onboardingMilestonesStars": "Bituin kada natapos na gawain",
+  "onboardingMilestonesRewards": "Ikaw ang magtatakda ng mga pabuya",
+  "onboardingReportsTitle": "Ulat at\nPrivacy",
+  "onboardingReportsBody": "Isang PDF na dala mo sa konsulta — at datos na hindi umaalis sa telepono mo.",
+  "onboardingReportsComplete": "Kumpletong ulat para sa Developmental Pediatrician",
+  "onboardingReportsOffline": "Walang account at walang internet na kailangan",
+  "onboardingReportsProtection": "Protektado ng PIN o fingerprint",
+  "disclaimerTitle": "Mahalagang Paalala sa Kalusugan",
+  "disclaimerHeadline": "Hindi ito pamalit sa diagnosis.",
+  "disclaimerBody": "Ang AuDHD app ay gabay sa pagsuporta sa tahanan at HINDI pamalit sa opisyal na diagnosis ng Developmental Pediatrician. Maaaring may palatandaang katulad nito ang isang bata nang hindi naman iyon ang kondisyon niya — o walang kondisyon man lang. Kumonsulta sa propesyonal para sa tamang pagsusuri.",
+  "disclaimerScope": "Para ito sa sinumang magulang na may anak na may natatanging pangangailangan — autism, ADHD, speech delay, o wala pang sagot sa ngayon.",
+  "disclaimerAcknowledge": "Naiintindihan Ko",
+  "homeTourStarsTitle": "Ang bituin ni Kiko",
+  "homeTourStarsBody": "Tumataas ito sa bawat larong natapos at milestone na naabot. Pindutin para makita ang mga pabuyang itinakda mo para sa anak mo.",
+  "homeTourQuickLinksTitle": "Tatlong maiikling pindutan",
+  "homeTourQuickLinksBody": "Ang Bago ay kung ano ang naidagdag sa app. Ang Grupo ay ang Facebook ng mga magulang. Ang I-rate ay bubukas sa Play Store.",
+  "homeTourSectionsTitle": "Limang pangunahing bahagi",
+  "homeTourSectionsBody": "Bahay para sa buod, Iskedyul para sa araw ng bata, Laro para sa gawain sa bahay, Milestones para sa paglaki, at Profile para sa detalye at PIN.",
+  "homeMoreTools": "Iba pang gamit",
+  "welcomeBackNamed": "Narito ulit tayo para kay {childName}.",
+  "@welcomeBackNamed": {
+    "placeholders": {
+      "childName": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBack": "Narito ulit tayo para sa inyo.",
+  "homeParentTipLabel": "Para sa iyo ngayon",
+  "homeLogMood": "Itala ang mood ngayong araw",
+  "homeTabHome": "Bahay",
+  "homeTabSchedule": "Iskedyul",
+  "homeTabPlay": "Laro",
+  "homeTabMilestones": "Milestones",
+  "homeTabProfile": "Profile"
+}
