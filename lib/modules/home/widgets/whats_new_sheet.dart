@@ -10,6 +10,7 @@ import '../../knowledge/screens/knowledge_hub_screen.dart';
 import '../../milestones/screens/milestones_screen.dart';
 import '../../profile/profile_screen.dart';
 import '../../schedule/screens/visual_schedule_screen.dart';
+import '../../settings/screens/app_settings_screen.dart';
 import 'star_reward_dialog.dart';
 
 class _NewThing {
@@ -24,7 +25,7 @@ class _NewThing {
   final void Function(BuildContext host)? open;
 }
 
-/// Buod ng mga naidagdag sa bersyon 6.
+/// Buod ng mga naidagdag sa bersyon 6 at 7. Nasa itaas ang pinakabago.
 ///
 /// Hindi ito lumalabas sa bagong user: kung katatapos lang niya ng onboarding,
 /// lahat ay bago sa kanya at walang saysay ang "ano ang bago". Kaya wala rito
@@ -39,7 +40,7 @@ class WhatsNewSheet extends StatelessWidget {
 
   /// Bagong susi kada bersyon. Habang sinusubok, mabubuksan ito anumang oras
   /// mula sa Profile — hindi na kailangang palitan ito.
-  static const String seenKey = 'has_seen_whats_new_v6';
+  static const String seenKey = 'has_seen_whats_new_v7';
 
   static void _go(BuildContext host, Widget screen) {
     Navigator.push(host, MaterialPageRoute(builder: (context) => screen));
@@ -48,6 +49,31 @@ class WhatsNewSheet extends StatelessWidget {
   /// Getter, hindi `final`: nasa loob ng bawat teksto ang `tr()`, kaya kailangan
   /// itong muling buuin sa tuwing bubuksan para tumugma sa piniling wika.
   static List<_NewThing> get _things => [
+    _NewThing(
+      Icons.translate_rounded,
+      tr('Nasa sariling wika mo na', 'In your own language'),
+      tr(
+        'Nasa 12 wika na ang AuDHD. Ang bansang pipiliin mo ang magtatakda ng '
+            'wika ng app ayon sa mother tongue ng karamihan doon, at puwede kang '
+            'pumili ng ibang wika sa Settings.',
+        'AuDHD now comes in 12 languages. The country you choose sets the app '
+            'to the mother tongue most people speak there, and you can pick '
+            'another language in Settings.',
+      ),
+      open: (host) => _go(host, const AppSettingsScreen()),
+    ),
+    _NewThing(
+      Icons.picture_as_pdf_rounded,
+      tr('Ulat sa iyong wika', 'Reports in your language'),
+      tr(
+        'Nasa wika mo na rin ang PDF na ulat para sa doktor, pati ang Arabic at '
+            'Dari na mula kanan pakaliwa. Nananatili sa opisyal na salita ang mga '
+            'tanong ng M-CHAT at Vanderbilt.',
+        'The PDF report for the doctor now comes out in your language too, with '
+            'Arabic and Dari running right to left. The M-CHAT and Vanderbilt '
+            'questions keep their official wording.',
+      ),
+    ),
     _NewThing(
       Icons.grid_view_rounded,
       tr('Limang bahagi sa ibaba', 'Five sections at the bottom'),
@@ -71,6 +97,8 @@ class WhatsNewSheet extends StatelessWidget {
       ),
       open: (host) => _go(host, const ProfileScreen()),
     ),
+    // Para lang sa Pilipinas ang AICS ng DSWD; nakatago sa ibang bansa at
+    // habang wala pang napipiling bansa.
     if (CountryController.isPhilippines)
       _NewThing(
         Icons.volunteer_activism_rounded,
@@ -89,10 +117,10 @@ class WhatsNewSheet extends StatelessWidget {
       Icons.stairs_rounded,
       tr('Milestones mula sa CDC', 'Milestones from the CDC'),
       tr(
-        'Ang listahan ng milestone ay galing na sa CDC, nasa Filipino at '
-            'Ingles. May gabay na rin kung kailan mainam kumonsulta.',
-        'The milestone list now comes from the CDC, in Filipino and English. '
-            'There is also guidance on when it is worth talking to a doctor.',
+        'Ang listahan ng milestone ay galing na sa CDC, nasa wika mo. May gabay '
+            'na rin kung kailan mainam kumonsulta.',
+        'The milestone list now comes from the CDC, in your language. There is '
+            'also guidance on when it is worth talking to a doctor.',
       ),
       open: (host) => _go(host, const MilestonesScreen()),
     ),
